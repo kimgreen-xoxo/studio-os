@@ -13,5 +13,107 @@
     "sub": "A one-person studio connecting scattered work into a single flow, from planning to build.",
     "ctaProjects": "View projects",
     "ctaPartner": "Partner with us"
+  },
+    "services": {
+    "title": "Services",
+    "items": [
+      {
+        "key": "notion",
+        "title": "Notion",
+        "description": "Designing CRMs, digital charts, and operations hubs as Notion systems.",
+        "proof": "AXIS, HVAC Ops, and more"
+      },
+      {
+        "key": "automation",
+        "title": "Automation",
+        "description": "Connecting repetitive workflows automatically with n8n.",
+        "proof": "126+ automation projects on Kmong"
+      },
+      {
+        "key": "design",
+        "title": "Design",
+        "description": "Designing and producing visual systems and UI aligned with brand tone.",
+        "proof": "Image generation, 3D, branding"
+      },
+      {
+        "key": "web",
+        "title": "Web",
+        "description": "Building Next.js-based websites from planning through development.",
+        "proof": "Kmong website builds, whiteboard project, and more"
+      }
+    ]
+  },
+    "projects": {
+    "title": "Projects",
+    "filters": {
+      "all": "All",
+      "notion": "Notion",
+      "automation": "Automation",
+      "design": "Design",
+      "web": "Web"
+    },
+    "items": [
+      {
+        "key": "placeholder-1",
+        "title": "Project Placeholder 1",
+        "summary": "A real project summary will go here.",
+        "tag": "notion"
+      },
+      {
+        "key": "placeholder-2",
+        "title": "Project Placeholder 2",
+        "summary": "A real project summary will go here.",
+        "tag": "automation"
+      },
+      {
+        "key": "placeholder-3",
+        "title": "Project Placeholder 3",
+        "summary": "A real project summary will go here.",
+        "tag": "design"
+      },
+      {
+        "key": "placeholder-4",
+        "title": "Project Placeholder 4",
+        "summary": "A real project summary will go here.",
+        "tag": "web"
+      }
+    ]
+  },  "designSystem": {
+    "title": "Design System",
+    "description": "This site is the proof itself — showing the exact colors, typography, and components used.",
+    "colorsLabel": "Colors",
+    "typographyLabel": "Typography",
+    "componentsLabel": "Components",
+    "colors": [
+      { "name": "White", "hex": "#FFFFFF" },
+      { "name": "Graphite", "hex": "#15181C" },
+      { "name": "Signal Blue", "hex": "#2F5FFF" }
+    ],
+    "typographySamples": [
+      { "label": "Heading", "text": "Connected as one system" },
+      { "label": "Body", "text": "From planning to build, one flow." }
+    ]
+  },
+    "templates": {
+    "title": "Notion Templates",
+    "description": "Refining the systems I actually use into ready-to-use templates.",
+    "badge": "Coming Soon",
+    "items": [
+      {
+        "key": "template-1",
+        "title": "Template Placeholder 1",
+        "summary": "A real template description will go here."
+      },
+      {
+        "key": "template-2",
+        "title": "Template Placeholder 2",
+        "summary": "A real template description will go here."
+      },
+      {
+        "key": "template-3",
+        "title": "Template Placeholder 3",
+        "summary": "A real template description will go here."
+      }
+    ]
   }
 }

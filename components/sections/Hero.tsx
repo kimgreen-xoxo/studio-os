@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { NodeNetwork } from "@/components/ui/NodeNetwork";
+import styles from "./Hero.module.css";
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -7,54 +8,37 @@ export function Hero() {
   const headline = t.raw("headline") as string[];
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[var(--color-graphite)]">
-      <div className="absolute inset-0">
+    <section className={styles.section}>
+      <div className={styles.backgroundLayer}>
         <NodeNetwork density={70} interactive opacity={0.85} />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, var(--color-graphite) 0%, rgba(21,24,28,0.55) 42%, transparent 68%)",
-          }}
-        />
+        <div className={styles.gradientOverlay} />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-24">
-        <div className="flex max-w-xl flex-col items-start gap-8">
-          <div className="flex flex-wrap gap-2">
+      <div className={styles.content}>
+        <div className={styles.inner}>
+          <div className={styles.tags}>
             {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-[var(--color-line-dark)] px-3 py-1 text-xs text-[var(--color-muted-on-dark)]"
-              >
+              <span key={tag} className={styles.tag}>
                 {tag}
               </span>
             ))}
           </div>
 
-          <h1 className="text-4xl font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl">
+          <h1 className={styles.headline}>
             {headline.map((line) => (
-              <span key={line} className="block">
+              <span key={line} className={styles.headlineLine}>
                 {line}
               </span>
             ))}
           </h1>
 
-          <p className="max-w-md text-base leading-relaxed text-[var(--color-muted-on-dark)]">
-            {t("sub")}
-          </p>
+          <p className={styles.sub}>{t("sub")}</p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href="#projects"
-              className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-signal)] hover:text-white"
-            >
+          <div className={styles.ctaGroup}>
+            <a href="#projects" className={styles.ctaPrimary}>
               {t("ctaProjects")}
             </a>
-            <a
-              href="#partnership"
-              className="rounded-full border border-[var(--color-line-dark)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[var(--color-signal)] hover:text-[var(--color-signal)]"
-            >
+            <a href="#partnership" className={styles.ctaSecondary}>
               {t("ctaPartner")}
             </a>
           </div>
