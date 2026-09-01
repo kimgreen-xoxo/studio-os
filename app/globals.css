@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --color-white: #ffffff;
+  --color-graphite: #15181c;
+  --color-graphite-raised: #1d2126;
+  --color-line-dark: #2a2f36;
+  --color-line-light: #e2e4e7;
+  --color-ink: #15181c;
+  --color-muted-on-dark: #8b92a0;
+  --color-muted-on-light: #5b6270;
+  --color-signal: #2f5fff;
+  --color-signal-soft: rgba(47, 95, 255, 0.1);
+  --color-signal-soft-strong: rgba(47, 95, 255, 0.22);
+  --font-jbm: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@theme inline {
+  --color-white: var(--color-white);
+  --color-graphite: var(--color-graphite);
+  --color-graphite-raised: var(--color-graphite-raised);
+  --color-line-dark: var(--color-line-dark);
+  --color-line-light: var(--color-line-light);
+  --color-ink: var(--color-ink);
+  --color-muted-on-dark: var(--color-muted-on-dark);
+  --color-muted-on-light: var(--color-muted-on-light);
+  --color-signal: var(--color-signal);
+  --font-mono: var(--font-jbm);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-jbm), ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

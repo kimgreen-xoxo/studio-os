@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "designSystem": "Design System",
+    "templates": "Templates",
+    "partnership": "Partnership",
+    "contact": "Contact"
+  },
+  "hero": {
+    "tags": ["Automation", "Notion", "Design"],
+    "headline": ["Automation, Notion, and design,", "built as one system."],
+    "sub": "A one-person studio connecting scattered work into a single flow, from planning to build.",
+    "ctaProjects": "View projects",
+    "ctaPartner": "Partner with us"
+  }
+}

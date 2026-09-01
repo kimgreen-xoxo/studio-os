@@ -1,0 +1,17 @@
+{
+  "nav": {
+    "services": "서비스",
+    "projects": "프로젝트",
+    "designSystem": "디자인 시스템",
+    "templates": "템플릿",
+    "partnership": "파트너십",
+    "contact": "문의"
+  },
+  "hero": {
+    "tags": ["자동화", "노션", "디자인"],
+    "headline": ["자동화와 노션, 디자인을", "하나의 시스템으로 만듭니다"],
+    "sub": "기획부터 구현까지, 흩어진 업무를 하나의 흐름으로 연결하는 1인 스튜디오입니다.",
+    "ctaProjects": "프로젝트 보기",
+    "ctaPartner": "파트너십 문의"
+  }
+}
