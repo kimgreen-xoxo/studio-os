@@ -10,7 +10,8 @@
   --color-signal: #2f5fff;
   --color-signal-soft: rgba(47, 95, 255, 0.1);
   --color-signal-soft-strong: rgba(47, 95, 255, 0.22);
-  --font-jbm: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --color-white-raised: #e4decf;
+  --font-jbm: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
 * {
@@ -19,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
 
 body {

@@ -1,0 +1,105 @@
+.section {
+  background: var(--color-white);
+  padding: 6rem 0;
+  min-height: 100vh;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 1.875rem;
+  }
+}
+
+.diamond {
+  margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 8rem);
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+
+.slotTop {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.slotLeft {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.slotRight {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.slotBottom {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.cube {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 0.5rem;
+}
+
+.cubeSvg {
+  width: 72px;
+  height: 72px;
+}
+
+.cubeFace {
+  fill: var(--color-white-raised);
+  stroke: var(--color-line-light);
+  stroke-width: 1;
+  transition:
+    fill 0.2s ease,
+    stroke 0.2s ease;
+}
+
+.cubeActive .cubeFace {
+  stroke: var(--color-signal);
+  fill: var(--color-signal-soft);
+}
+
+.cubeLabel {
+  font-size: 0.8125rem;
+  color: var(--color-muted-on-light);
+  transition: color 0.2s ease;
+}
+
+.cubeActive .cubeLabel {
+  color: var(--color-signal);
+  font-weight: 500;
+}
+
+.panel {
+  margin: 3rem auto 0;
+  max-width: 28rem;
+  text-align: center;
+}
+
+.panelIndex {
+  font-size: 0.75rem;

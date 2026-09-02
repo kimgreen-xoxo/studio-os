@@ -6,12 +6,11 @@ import Link from "next/link";
 import styles from "./Header.module.css";
 
 const NAV_ITEMS = [
-  { key: "services", href: "#services" },
-  { key: "projects", href: "#projects" },
-  { key: "designSystem", href: "#design-system" },
-  { key: "templates", href: "#templates" },
-  { key: "partnership", href: "#partnership" },
-  { key: "contact", href: "#contact" },
+  { key: "services", path: "services" },
+  { key: "projects", path: "projects" },
+  { key: "designSystem", path: "design-system" },
+  { key: "partnership", path: "partnership" },
+  { key: "contact", path: "contact" },
 ] as const;
 
 export function Header() {
@@ -20,6 +19,9 @@ export function Header() {
   const pathname = usePathname();
   const otherLocale = locale === "ko" ? "en" : "ko";
   const otherHref = pathname.replace(`/${locale}`, `/${otherLocale}`) || `/${otherLocale}`;
+
+  const isHome = pathname === `/${locale}`;
+  if (isHome) return null;
 
   return (
     <header className={styles.header}>
@@ -30,9 +32,9 @@ export function Header() {
 
         <nav className={styles.nav}>
           {NAV_ITEMS.map((item) => (
-            <a key={item.key} href={item.href} className={styles.navLink}>
+            <Link key={item.key} href={`/${locale}/${item.path}`} className={styles.navLink}>
               {t(item.key)}
-            </a>
+            </Link>
           ))}
         </nav>
 
