@@ -1,4 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
+import { ScrollMessages } from "./ScrollMessages";
+
 
 export default async function Home({
   params,
@@ -8,5 +10,9 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <main style={{ padding: "4rem" }}>STUDIO_OS — 새로 시작</main>;
+  return (
+    <main>
+      <ScrollMessages />
+    </main>
+  );
 }

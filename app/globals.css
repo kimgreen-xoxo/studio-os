@@ -1,9 +1,10 @@
+/* 브라우저마다 다른 기본 여백/스타일을 통일하는 최소한의 리셋 */
 * {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth; /* 앵커 이동 시 부드럽게 스크롤 */
+  scroll-behavior: smooth;
 }
 
 body {
@@ -13,4 +14,16 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+:root {
+  --color-bg: #fffbf0;
+  --color-ink: #31312f;
+  --color-signal: #2f5fff;
+  --color-line: #c9c2b0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
 }

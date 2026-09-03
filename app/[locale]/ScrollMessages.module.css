@@ -1,0 +1,52 @@
+.spacer {
+  height: 100vh;
+}
+
+.slide {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.text {
+  max-width: 40rem;
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: pre-line;
+  color: var(--color-ink);
+  position: relative;
+  z-index: 1;
+}
+
+.highlight {
+  color: var(--color-signal);
+}
+
+/* 모든 배경 비주얼(SVG)의 공통 위치 */
+.visual {
+  position: absolute;
+  width: 60vmin;
+  height: 60vmin;
+  z-index: 0;
+}
+
+.arrowWrap {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  color: var(--color-signal);
+}
