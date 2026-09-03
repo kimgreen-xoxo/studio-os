@@ -1,7 +1,4 @@
 import { setRequestLocale } from "next-intl/server";
-import { Header } from "@/components/ui/Header";
-import { Hero } from "./Hero";
-import { MenuReveal } from "./MenuReveal";
 
 export default async function Home({
   params,
@@ -11,13 +8,5 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <MenuReveal />
-      </main>
-    </>
-  );
+  return <main style={{ padding: "4rem" }}>STUDIO_OS — 새로 시작</main>;
 }

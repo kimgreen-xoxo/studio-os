@@ -1,1 +1,0 @@
-import { DesignSystem } from "./DesignSystem";
