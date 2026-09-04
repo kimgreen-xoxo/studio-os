@@ -11,5 +11,63 @@
       "Now, it's time to execute your idea.",
       "Your technical partner,\n**STUDIO_OS**"
     ]
+  },
+    "main": {
+    "nav": {
+      "services": "Services",
+      "projects": "Projects",
+      "designSystem": "Design System",
+      "partnership": "Partnership",
+      "contact": "Contact"
+    },
+    "services": {
+      "eyebrow": "SERVICE #01 — #04",
+      "headline": "Four proven modules, combined for you",
+      "sub": "Each module is a work unit already run many times in practice. Pick only what you need.",
+      "items": [
+        {
+          "key": "notion",
+          "index": "#01",
+          "label": "NOTION",
+          "title": "Notion System Design",
+          "description": "Consolidating scattered work into one workspace, structured so it can be handed over.",
+          "metric": "40+ workspaces",
+          "metricSub": "3-week average setup · handover docs included"
+        },
+        {
+          "key": "automation",
+          "index": "#02",
+          "label": "AUTOMATION",
+          "title": "Automation Workflows · n8n",
+          "description": "Moving repetitive data work into workflows, with failure handling designed in.",
+          "metric": "126 projects on Kmong",
+          "metricSub": "manual hours cut · monitoring included"
+        },
+        {
+          "key": "design",
+          "index": "#03",
+          "label": "DESIGN",
+          "title": "UI · Visual Design",
+          "description": "Designing and producing screens and visual systems that match your brand tone.",
+          "metric": "15+ product UIs",
+          "metricSub": "brand systems · implementation specs"
+        },
+        {
+          "key": "web",
+          "index": "#04",
+          "label": "WEB",
+          "title": "Web Development · Next.js",
+          "description": "Building Next.js sites from planning through development and deployment.",
+          "metric": "20+ Next.js sites",
+          "metricSub": "performance tuning · handover training"
+        }
+      ]
+    },
+    "contact": {
+      "headline": "Ready to build together?",
+      "sub": "An idea is enough to start. Reach out at any stage.",
+      "cta": "Send an email",
+      "email": "kimgreen.xoxo@gmail.com"
+    }
   }
 }

@@ -45,6 +45,25 @@ function renderWithHighlight(text: string) {
   });
 }
 
+// 1번 슬라이드 앞에 놓이는 인트로 — 큰 반원이 위에서 내려옴
+function IntroSlide() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { amount: 0.4, once: false });
+
+  return (
+    <div ref={ref} className={styles.spacer}>
+      <div className={styles.introSlide}>
+        <motion.div
+          className={styles.halfCircle}
+          initial={{ x: "-50%", y: "-100%" }}
+          animate={{ x: "-50%", y: isInView ? "-52%" : "-100%" }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function MessageSlide({
   text,
   Visual,
@@ -82,6 +101,7 @@ export function ScrollMessages() {
 
   return (
     <>
+      <IntroSlide />
       {messages.map((msg, index) => (
         <MessageSlide key={index} text={msg} Visual={VISUALS[index]} />
       ))}

@@ -267,4 +267,4 @@ export function CircleGrow({ active }: VisualProps) {
       transition={{ duration: 1, ease: "easeOut" }}
     />
   );
-}
+}9

@@ -50,3 +50,25 @@
   cursor: pointer;
   color: var(--color-signal);
 }
+
+/* 인트로 반원 슬라이드 */
+.introSlide {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.halfCircle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transform-origin: center;
+}

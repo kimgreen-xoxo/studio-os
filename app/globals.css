@@ -21,6 +21,8 @@ a {
   --color-ink: #31312f;
   --color-signal: #2f5fff;
   --color-line: #c9c2b0;
+  --color-surface: #1f1e23;
+  --color-muted: #8b8891;
 }
 
 body {
