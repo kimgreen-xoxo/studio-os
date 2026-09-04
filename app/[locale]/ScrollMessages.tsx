@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { motion, useScroll } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import styles from "./ScrollMessages.module.css";
 import {
@@ -11,24 +11,24 @@ import {
   GridAlign,
   ConnectNodes,
   CircleFill,
+  BrowserFrame,
   ProgressRing,
   PulseArrow,
   CircleGrow,
 } from "./SlideVisuals";
 
-// 순서대로 각 슬라이드에 배정할 비주얼 컴포넌트 목록
 const VISUALS = [
   ScatterDots,
   GapFill,
   GridAlign,
   ConnectNodes,
   CircleFill,
+  BrowserFrame,
   ProgressRing,
   PulseArrow,
   CircleGrow,
 ];
 
-// "**단어**"로 감싼 부분을 찾아서, 파란 <span>으로 감싸 배열로 반환
 function renderWithHighlight(text: string) {
   const parts = text.split(/(\*\*.*?\*\*)/g);
 
@@ -54,16 +54,20 @@ function MessageSlide({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+  // 이 슬라이드가 화면 중앙쯤에 들어왔는지 감지
+  // once: false → 위로 다시 스크롤하면 애니메이션이 초기화됨
+  const isInView = useInView(ref, { amount: 0.5, once: false });
 
   return (
     <div ref={ref} className={styles.spacer}>
       <div className={styles.slide}>
-        <Visual progress={scrollYProgress} />
-        <motion.p className={styles.text}>
+        <Visual active={isInView} />
+        <motion.p
+          className={styles.text}
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           {renderWithHighlight(text)}
         </motion.p>
       </div>

@@ -1,16 +1,18 @@
 "use client";
 
-import { motion, useTransform, type MotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import styles from "./ScrollMessages.module.css";
 
-// 모든 비주얼 컴포넌트가 공통으로 받는 값: 이 슬라이드의 스크롤 진행률(0~1)
+// 모든 비주얼이 공통으로 받는 값: 이 슬라이드가 지금 화면에 보이는지
 type VisualProps = {
-  progress: MotionValue<number>;
+  active: boolean;
 };
 
+// 애니메이션 공통 설정
+const EASE = { duration: 0.8, ease: "easeOut" } as const;
+
 // 1. 점들이 중앙에서 바깥으로 흩어짐
-export function ScatterDots({ progress }: VisualProps) {
-  const spread = useTransform(progress, [0, 1], [0, 80]);
+export function ScatterDots({ active }: VisualProps) {
   const positions = [
     { dx: 1, dy: 0 },
     { dx: -1, dy: 0.6 },
@@ -27,10 +29,9 @@ export function ScatterDots({ progress }: VisualProps) {
           cy={100}
           r={6}
           fill="var(--color-line, #c9c2b0)"
-          style={{
-            x: useTransform(spread, (v) => v * p.dx),
-            y: useTransform(spread, (v) => v * p.dy),
-          }}
+          initial={{ x: 0, y: 0 }}
+          animate={active ? { x: p.dx * 60, y: p.dy * 60 } : { x: 0, y: 0 }}
+          transition={{ ...EASE, delay: i * 0.08 }}
         />
       ))}
     </svg>
@@ -38,9 +39,7 @@ export function ScatterDots({ progress }: VisualProps) {
 }
 
 // 2. 양쪽 막대가 가운데로 모여 틈을 메움
-export function GapFill({ progress }: VisualProps) {
-  const gap = useTransform(progress, [0, 1], [40, 0]);
-
+export function GapFill({ active }: VisualProps) {
   return (
     <svg viewBox="0 0 200 200" className={styles.visual}>
       <motion.rect
@@ -48,22 +47,25 @@ export function GapFill({ progress }: VisualProps) {
         width={16}
         height={60}
         fill="var(--color-signal)"
-        style={{ x: useTransform(gap, (v) => 100 - v - 16) }}
+        initial={{ x: 44 }}
+        animate={{ x: active ? 84 : 44 }}
+        transition={EASE}
       />
       <motion.rect
         y={70}
         width={16}
         height={60}
         fill="var(--color-signal)"
-        style={{ x: useTransform(gap, (v) => 100 + v) }}
+        initial={{ x: 140 }}
+        animate={{ x: active ? 100 : 140 }}
+        transition={EASE}
       />
     </svg>
   );
 }
 
 // 3. 흐트러진 사각형 4개가 격자로 정렬됨
-export function GridAlign({ progress }: VisualProps) {
-  const align = useTransform(progress, [0, 1], [0, 1]);
+export function GridAlign({ active }: VisualProps) {
   const cells = [
     { targetX: 70, targetY: 70, fromX: 40, fromY: 30, fromRot: -20 },
     { targetX: 110, targetY: 70, fromX: 150, fromY: 40, fromRot: 15 },
@@ -81,11 +83,13 @@ export function GridAlign({ progress }: VisualProps) {
           fill="none"
           stroke="var(--color-ink)"
           strokeWidth={1.5}
-          style={{
-            x: useTransform(align, [0, 1], [c.fromX, c.targetX]),
-            y: useTransform(align, [0, 1], [c.fromY, c.targetY]),
-            rotate: useTransform(align, [0, 1], [c.fromRot, 0]),
-          }}
+          initial={{ x: c.fromX, y: c.fromY, rotate: c.fromRot }}
+          animate={
+            active
+              ? { x: c.targetX, y: c.targetY, rotate: 0 }
+              : { x: c.fromX, y: c.fromY, rotate: c.fromRot }
+          }
+          transition={{ ...EASE, delay: i * 0.08 }}
         />
       ))}
     </svg>
@@ -93,9 +97,7 @@ export function GridAlign({ progress }: VisualProps) {
 }
 
 // 4. 점 3개가 선으로 순서대로 연결됨
-export function ConnectNodes({ progress }: VisualProps) {
-  const pathLength = useTransform(progress, [0.1, 0.9], [0, 1]);
-
+export function ConnectNodes({ active }: VisualProps) {
   return (
     <svg viewBox="0 0 200 200" className={styles.visual}>
       <motion.path
@@ -103,23 +105,32 @@ export function ConnectNodes({ progress }: VisualProps) {
         fill="none"
         stroke="var(--color-signal)"
         strokeWidth={2}
-        style={{ pathLength }}
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: active ? 1 : 0 }}
+        transition={{ duration: 1, ease: "easeInOut" }}
       />
       {[
         [50, 130],
         [100, 70],
         [150, 130],
       ].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={5} fill="var(--color-ink)" />
+        <motion.circle
+          key={i}
+          cx={cx}
+          cy={cy}
+          r={5}
+          fill="var(--color-ink)"
+          initial={{ scale: 0 }}
+          animate={{ scale: active ? 1 : 0 }}
+          transition={{ duration: 0.4, delay: i * 0.25 }}
+        />
       ))}
     </svg>
   );
 }
 
-// 5. 원 테두리가 점점 색으로 채워짐 (위→아래로 차오르는 느낌)
-export function CircleFill({ progress }: VisualProps) {
-  const fillHeight = useTransform(progress, [0, 1], [0, 130]);
-
+// 5. 원 테두리가 아래에서 위로 색으로 차오름
+export function CircleFill({ active }: VisualProps) {
   return (
     <svg viewBox="0 0 200 200" className={styles.visual}>
       <defs>
@@ -140,24 +151,53 @@ export function CircleFill({ progress }: VisualProps) {
         width={130}
         fill="var(--color-signal)"
         clipPath="url(#circleClip)"
-        style={{
-          y: useTransform(fillHeight, (v) => 165 - v),
-          height: fillHeight,
-        }}
+        initial={{ y: 165, height: 0 }}
+        animate={active ? { y: 35, height: 130 } : { y: 165, height: 0 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
       />
     </svg>
   );
 }
 
-// 6. 원형 프로그레스가 100%까지 채워짐
-export function ProgressRing({ progress }: VisualProps) {
-  const circumference = 2 * Math.PI * 65;
-  const dashOffset = useTransform(
-    progress,
-    [0, 1],
-    [circumference, 0]
-  );
+// 6. 브라우저 창이 위에서부터 그려지듯 나타남
+export function BrowserFrame({ active }: VisualProps) {
+  return (
+    <svg viewBox="0 0 200 200" className={styles.visual}>
+      <motion.g
+        initial={{ opacity: 0 }}
+        animate={{ opacity: active ? 1 : 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <rect
+          x={50}
+          y={55}
+          width={100}
+          height={12}
+          fill="none"
+          stroke="var(--color-ink)"
+          strokeWidth={1.5}
+        />
+        <circle cx={57} cy={61} r={2} fill="var(--color-signal)" />
+        <circle cx={64} cy={61} r={2} fill="var(--color-ink)" />
+      </motion.g>
 
+      <motion.rect
+        x={50}
+        y={67}
+        width={100}
+        fill="none"
+        stroke="var(--color-ink)"
+        strokeWidth={1.5}
+        initial={{ height: 0 }}
+        animate={{ height: active ? 90 : 0 }}
+        transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+      />
+    </svg>
+  );
+}
+
+// 7. 원형 프로그레스가 100%까지 채워짐
+export function ProgressRing({ active }: VisualProps) {
   return (
     <svg viewBox="0 0 200 200" className={styles.visual}>
       <circle
@@ -175,20 +215,17 @@ export function ProgressRing({ progress }: VisualProps) {
         fill="none"
         stroke="var(--color-signal)"
         strokeWidth={3}
-        strokeDasharray={circumference}
-        style={{ strokeDashoffset: dashOffset }}
         transform="rotate(-90 100 100)"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: active ? 1 : 0 }}
+        transition={{ duration: 1.2, ease: "easeInOut" }}
       />
     </svg>
   );
 }
 
-// 7. 화살표가 맥박처럼 점점 커짐
-export function PulseArrow({ progress }: VisualProps) {
-  const scale = useTransform(progress, [0, 0.5, 1], [0.8, 1.3, 0.8]);
-  const ringScale = useTransform(progress, [0, 1], [0.5, 2]);
-  const ringOpacity = useTransform(progress, [0, 1], [0.5, 0]);
-
+// 8. 화살표가 맥박처럼 반복해서 움직임
+export function PulseArrow({ active }: VisualProps) {
   return (
     <svg viewBox="0 0 200 200" className={styles.visual}>
       <motion.circle
@@ -198,31 +235,36 @@ export function PulseArrow({ progress }: VisualProps) {
         fill="none"
         stroke="var(--color-signal)"
         strokeWidth={1.5}
-        style={{ scale: ringScale, opacity: ringOpacity }}
+        initial={{ scale: 0.5, opacity: 0 }}
+        animate={
+          active
+            ? { scale: [0.5, 2], opacity: [0.5, 0] }
+            : { scale: 0.5, opacity: 0 }
+        }
+        transition={{ duration: 1.8, repeat: active ? Infinity : 0, ease: "easeOut" }}
       />
       <motion.path
         d="M100 75v50m0 0l-18-18m18 18l18-18"
         stroke="var(--color-ink)"
         strokeWidth={2.5}
         fill="none"
-        style={{ scale }}
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={active ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
+        transition={EASE}
       />
     </svg>
   );
 }
 
-// 8. 큰 원이 배경에서 부풀어 오름 (마무리 슬라이드)
-export function CircleGrow({ progress }: VisualProps) {
-  const scale = useTransform(progress, [0, 1], [0.2, 1.6]);
-
+// 9. 큰 원이 부풀어 오름 (마무리)
+export function CircleGrow({ active }: VisualProps) {
   return (
     <motion.div
       className={styles.visual}
-      style={{
-        scale,
-        borderRadius: "50%",
-        background: "var(--color-ink)",
-      }}
+      style={{ borderRadius: "50%", background: "var(--color-ink)" }}
+      initial={{ scale: 0.2 }}
+      animate={{ scale: active ? 1.4 : 0.2 }}
+      transition={{ duration: 1, ease: "easeOut" }}
     />
   );
 }

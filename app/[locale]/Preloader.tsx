@@ -36,7 +36,7 @@ function Droplet({
       cx={originX}
       cy={originY}
       r={3}
-      fill="var(--color-bg)"
+      fill="#FF0000"
       animate={{
         cx: [originX, targetX],
         cy: [originY, targetY],
@@ -54,8 +54,8 @@ function Droplet({
 }
 
 function GhostIcon() {
-const leftBurst = { x: 120, y: 100 };
-  const rightBurst = { x: 70, y: 80 };
+const leftBurst = { x: 10, y: 20 };
+  const rightBurst = { x: 1, y: 1 };
 
   return (
     <svg viewBox="0 0 100 100" width="80" height="80">
@@ -67,12 +67,13 @@ const leftBurst = { x: 120, y: 100 };
         />
         <circle cx="40" cy="55" r="5" fill="var(--color-bg)" />
         <circle cx="62" cy="55" r="5" fill="var(--color-bg)" />
-        {/* 왼쪽에서 왼쪽 아래 방향으로 3갈래 */}
-        <Droplet originX={leftBurst.x} originY={leftBurst.y} angle={200} distance={18} delay={0} />
-        <Droplet originX={leftBurst.x} originY={leftBurst.y} angle={230} distance={14} delay={0.03} />
-        <Droplet originX={leftBurst.x} originY={leftBurst.y} angle={170} distance={12} delay={0.06} />
 
-        {/* 오른쪽에서 오른쪽 아래 방향으로 3갈래 (왼쪽과 대칭) */}
+        /* 왼쪽에서 왼쪽 아래 방향으로 3갈래 */
+        <Droplet originX={leftBurst.x} originY={leftBurst.y} angle={1000} distance={18} delay={0} />
+        <Droplet originX={leftBurst.x} originY={leftBurst.y} angle={230} distance={14} delay={0.03} />
+        <Droplet originX={leftBurst.x} originY={leftBurst.y} angle={170} distance={12} delay={1} />
+
+        /* 오른쪽에서 오른쪽 아래 방향으로 3갈래 (왼쪽과 대칭) */
         <Droplet originX={rightBurst.x} originY={rightBurst.y} angle={-20} distance={18} delay={0} />
         <Droplet originX={rightBurst.x} originY={rightBurst.y} angle={-50} distance={14} delay={0.03} />
         <Droplet originX={rightBurst.x} originY={rightBurst.y} angle={10} distance={12} delay={0.06} />
