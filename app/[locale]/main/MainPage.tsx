@@ -37,7 +37,10 @@ function IsoCube({ label }: { label: string }) {
     <svg viewBox="0 0 120 130" className={styles.cubeSvg}>
       <polygon className={styles.faceTop} points="60,8 112,38 60,68 8,38" />
       <polygon className={styles.faceLeft} points="8,38 60,68 60,124 8,94" />
-      <polygon className={styles.faceRight} points="60,68 112,38 112,94 60,124" />
+      <polygon
+        className={styles.faceRight}
+        points="60,68 112,38 112,94 60,124"
+      />
       <text x="14" y="86" className={styles.cubeLabel}>
         {label}
       </text>
@@ -118,12 +121,11 @@ export function MainPage() {
                 : styles.indexCell;
 
             return (
-              <button
+              <Link
                 key={item.key}
-                type="button"
+                href={`/${locale}/projects/${item.key}`}
                 onMouseEnter={() => setActiveIndex(i)}
                 onFocus={() => setActiveIndex(i)}
-                onClick={() => setActiveIndex(i)}
                 className={cellClass}
               >
                 <div className={styles.indexRule} />
@@ -132,7 +134,7 @@ export function MainPage() {
                 </div>
                 <div className={styles.indexMetric}>{item.metric}</div>
                 <div className={styles.indexMetricSub}>{item.metricSub}</div>
-              </button>
+              </Link>
             );
           })}
         </div>
