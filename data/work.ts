@@ -1,0 +1,197 @@
+// 작업 사례 데이터.
+// 사례를 추가할 때는 이 배열(work)에 객체 하나만 더 넣으면 목록·상세 화면에 자동 반영됨.
+// 클라이언트 업체명은 쓰지 않고 업종명으로만 표기함.
+
+/** 한국어·영어 한 쌍을 담는 타입. 화면에서는 value[locale] 로 꺼내 씀 */
+export type L10n = { ko: string; en: string };
+
+/** 어떤 모듈이 들어간 작업인지 */
+export type Service = "design" | "development" | "marketing";
+
+export type Work = {
+  slug: string; // 주소에 들어감 → /ko/work/gym-pt
+  featured: boolean; // true면 대표 5건 (홈 Selected work에 노출)
+  industry: L10n; // 업종명
+  summary: L10n; // 목록 카드에 들어갈 한 줄
+  period: string; // 작업 기간. 예: "2026.09 – 2026.12"
+  services: Service[]; // 들어간 모듈
+  tags: L10n[]; // 알약 태그(사용 도구). 한글로만 부르는 도구가 있어 번역 쌍으로 둠
+
+  // 케이스 본문 — 기획서가 정한 고정 4단 구조
+  problem: L10n; // 문제
+  plan: L10n; // 설계
+  build: L10n; // 개발
+  result: L10n; // 결과
+};
+
+// 아직 내용을 받지 못한 칸에 임시로 넣어두는 값.
+// 화면에 "TODO"가 그대로 보이므로 빠진 곳을 눈으로 바로 찾을 수 있음.
+const TODO: L10n = { ko: "TODO: 내용 작성 필요", en: "TODO: content needed" };
+
+export const work: Work[] = [
+  // ───────────────────────── 대표 5건 ─────────────────────────
+  {
+    slug: "gym-pt",
+    featured: true,
+    industry: { ko: "헬스장", en: "Fitness studio" },
+    summary: {
+      ko: "회원·트레이너·회원권·수업을 한곳에서 돌리는 PT 운영 시스템",
+      en: "A PT operations system that runs members, trainers, passes, and sessions in one place",
+    },
+    period: "2026.09 – 2026.12",
+    services: ["design", "development"],
+    tags: [
+      { ko: "Notion", en: "Notion" },
+      { ko: "Notion Workers", en: "Notion Workers" },
+      { ko: "카카오 알림톡 (Solapi)", en: "KakaoTalk Alimtalk (Solapi)" },
+    ],
+    problem: {
+      ko: "기존 CRM으로는 회원 관리만 되고, 트레이너별 매출과 OT→PT 전환율, 급여, KPI는 따로 계산해야 했습니다. 회원권 상품이 다양해 잔여 횟수와 만기 관리가 복잡했고, OT와 PT 일정이 흩어져 있어 트레이너 스케줄을 한눈에 보기 어려웠습니다.",
+      en: "The existing CRM only handled member records. Revenue per trainer, OT-to-PT conversion, payroll, and KPIs all had to be calculated separately. With many different pass products, tracking remaining sessions and expiry dates was complicated, and because OT and PT schedules lived in different places, no one could see a trainer's schedule at a glance.",
+    },
+    plan: {
+      ko: "요구사항을 그대로 옮기면 표가 지나치게 많아져, 회원·트레이너·회원권·결제내역·수업일정 5개 핵심 표로 다시 설계했습니다. OT→PT 전환은 OT일로부터 30일 이내 정식 PT 등록만 인정하고, 회원권은 수업 완료를 기준으로 차감하는 등 운영 기준을 먼저 확정했습니다. OT와 PT 일정은 한 캘린더에서 함께 보도록 구성했고, 카카오톡은 자동 발송하지 않고 담당자가 직접 체크했을 때만 나가도록 해 잘못 발송되는 일을 막았습니다.",
+      en: "Mapping every request one-to-one would have produced far too many tables, so we redesigned the structure around five core tables: members, trainers, passes, payments, and sessions. We settled the operating rules first — an OT counts as converted only when a full PT package is purchased within 30 days of the OT, and a pass is decremented when a session is marked complete. OT and PT schedules share a single calendar. KakaoTalk messages are never sent automatically; they go out only when a staff member checks the box, which prevents messages from being sent by mistake.",
+    },
+    build: {
+      ko: "Notion Workers로 트레이너 월 급여가 매월 1일 자동 생성되도록 구현했습니다. Solapi를 연동해 카카오 알림톡을 발송하고, 기존 회원 데이터 865명을 이관했습니다.",
+      en: "We used Notion Workers to generate monthly trainer payroll automatically on the first of each month, integrated Solapi to send KakaoTalk Alimtalk messages, and migrated 865 existing member records.",
+    },
+    result: {
+      ko: "현재 실제 운영 중입니다. 쓰면서 클라이언트가 FC 업무는 기존 CRM, PT 운영은 노션으로 나누기로 결정해, PT 중심으로 시스템을 정리하고 실제로 쓰이는 기능만 남긴 구조로 개선했습니다. (TODO: 운영 효과 수치)",
+      en: "The system is live today. While using it, the client decided to split responsibilities — front-desk work stays in the existing CRM, PT operations run in Notion — so we trimmed the system down to the PT side and kept only the features actually in use. (TODO: impact metrics)",
+    },
+  },
+  {
+    slug: "content-automation",
+    featured: true,
+    industry: { ko: "콘텐츠 자동화 제품", en: "Content automation product" },
+    summary: TODO,
+    period: "TODO",
+    services: ["development"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "beauty-portal",
+    featured: true,
+    industry: { ko: "뷰티", en: "Beauty" },
+    summary: TODO,
+    period: "TODO",
+    services: ["design", "development"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "hvac-hub",
+    featured: true,
+    industry: { ko: "영국 HVAC 설비", en: "HVAC services (UK)" },
+    summary: TODO,
+    period: "TODO",
+    services: ["design", "development"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "atlas-concept",
+    featured: true,
+    industry: { ko: "프로덕트 디자인 콘셉트 (Atlas)", en: "Product design concept (Atlas)" },
+    summary: TODO,
+    period: "TODO",
+    services: ["design"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+
+  // ───────────────────────── 기타 6건 ─────────────────────────
+  {
+    slug: "academy-class",
+    featured: false,
+    industry: { ko: "학원", en: "Private academy" },
+    summary: TODO,
+    period: "TODO",
+    services: ["development"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "solo-center-crm",
+    featured: false,
+    industry: { ko: "1인 센터", en: "Solo-run studio" },
+    summary: TODO,
+    period: "TODO",
+    services: ["development"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "detail-page-automation",
+    featured: false,
+    industry: { ko: "쇼핑몰", en: "Online store" },
+    summary: TODO,
+    period: "TODO",
+    services: ["development", "marketing"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "ai-marketing-agent",
+    featured: false,
+    industry: { ko: "AI 마케팅 에이전트", en: "AI marketing agent" },
+    summary: TODO,
+    period: "TODO",
+    services: ["development", "marketing"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "consulting-site",
+    featured: false,
+    industry: { ko: "컨설팅", en: "Consulting" },
+    summary: TODO,
+    period: "TODO",
+    services: ["design", "development"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "shop-design-shorts",
+    featured: false,
+    industry: { ko: "쇼핑몰", en: "Online store" },
+    summary: TODO,
+    period: "TODO",
+    services: ["design", "marketing"],
+    tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+];
