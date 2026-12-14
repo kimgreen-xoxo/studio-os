@@ -1,73 +1,83 @@
 {
-  "landing": {
-    "messages": [
-      "You already have the ideas.",
-      "**STUDIO_OS** is the team that fills the gap.",
-      "Structured with Notion,",
-      "connected through automation,",
-      "refined with design,",
-      "and built into the web.",
-      "**126+ projects, 100% satisfaction** on Kmong\n— a track record already proven.",
-      "Now, it's time to execute your idea.",
-      "Your technical partner,\n**STUDIO_OS**"
-    ]
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "team": "Team",
+    "partners": "Partners",
+    "contact": "Contact"
   },
-    "main": {
-    "nav": {
-      "services": "Services",
-      "projects": "Projects",
-      "designSystem": "Design System",
-      "partnership": "Partnership",
-      "contact": "Contact"
+  "hero": {
+    "cards": {
+      "design": {
+        "title": "Design",
+        "tags": ["UI/UX", "Branding", "Detail page"]
+      },
+      "development": {
+        "title": "Development",
+        "tags": ["Web app", "Notion", "Automation"]
+      },
+      "marketing": {
+        "title": "Marketing",
+        "tags": ["Content", "Ads", "Shortform"]
+      }
     },
-    "services": {
-      "eyebrow": "SERVICE #01 — #04",
-      "headline": "Four proven modules, combined for you",
-      "sub": "Each module is a work unit already run many times in practice. Pick only what you need.",
-      "items": [
-        {
-          "key": "notion",
-          "index": "#01",
-          "label": "NOTION",
-          "title": "Notion System Design",
-          "description": "Consolidating scattered work into one workspace, structured so it can be handed over.",
-          "metric": "40+ workspaces",
-          "metricSub": "3-week average setup · handover docs included"
-        },
-        {
-          "key": "automation",
-          "index": "#02",
-          "label": "AUTOMATION",
-          "title": "Automation Workflows · n8n",
-          "description": "Moving repetitive data work into workflows, with failure handling designed in.",
-          "metric": "126 projects on Kmong",
-          "metricSub": "manual hours cut · monitoring included"
-        },
-        {
-          "key": "design",
-          "index": "#03",
-          "label": "DESIGN",
-          "title": "UI · Visual Design",
-          "description": "Designing and producing screens and visual systems that match your brand tone.",
-          "metric": "15+ product UIs",
-          "metricSub": "brand systems · implementation specs"
-        },
-        {
-          "key": "web",
-          "index": "#04",
-          "label": "WEB",
-          "title": "Web Development · Next.js",
-          "description": "Building Next.js sites from planning through development and deployment.",
-          "metric": "20+ Next.js sites",
-          "metricSub": "performance tuning · handover training"
-        }
-      ]
-    },
-    "contact": {
-      "headline": "Ready to build together?",
-      "sub": "An idea is enough to start. Reach out at any stage.",
-      "cta": "Send an email",
-      "email": "kimgreen.xoxo@gmail.com"
+    "headline": "Your idea\ndeserves a team.",
+    "sub": "Design, development, and marketing as **one team.**",
+    "stat": "**126** automation projects delivered · **100%** satisfaction"
+  },
+  "work": {
+    "label": "(01) Selected work",
+    "viewAll": "View all work",
+    "case": {
+      "problem": "Problem",
+      "plan": "Plan",
+      "build": "Build",
+      "result": "Result"
     }
+  },
+  "process": {
+    "label": "(02) Process",
+    "steps": {
+      "consult": {
+        "no": "01",
+        "title": "Consult",
+        "desc": "Understand your goals\nand find the right direction."
+      },
+      "plan": {
+        "no": "02",
+        "title": "Plan",
+        "desc": "Build a clear roadmap\nwith practical strategy."
+      },
+      "design": {
+        "no": "03",
+        "title": "Design",
+        "desc": "Create intuitive and\nmeaningful experiences."
+      },
+      "build": {
+        "no": "04",
+        "title": "Build",
+        "desc": "Turn ideas into reliable\nand scalable products."
+      },
+      "grow": {
+        "no": "05",
+        "title": "Grow",
+        "desc": "Optimize with data\nand keep moving forward."
+      }
+    }
+  },
+  "team": {
+    "label": "(03) Team",
+    "viewAll": "Meet the team"
+  },
+  "contact": {
+    "headline": "Have an idea? Let's build it together.",
+    "sub": "From idea to product, design, development, and marketing as one team.",
+    "startProject": "Start a project",
+    "partnership": "Partnership"
+  },
+  "footer": {
+    "email": "Email",
+    "github": "GitHub",
+    "copyright": "© {year} STUDIO_OS"
   }
 }

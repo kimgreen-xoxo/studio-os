@@ -1,73 +1,83 @@
 {
-  "landing": {
-    "messages": [
-      "아이디어는 충분합니다.",
-      "**STUDIO_OS**는 그 사이를 채우는 팀입니다",
-      "노션으로 체계를 세우고",
-      "자동화로 연결하고",
-      "디자인으로 다듬고",
-      "웹으로 완성합니다",
-      "크몽 **126건, 100% 만족**\n  이미 검증된 실행력",
-      "이제, 당신의 아이디어를 실행할 차례입니다",
-      "함께할 기술 파트너, \n **STUDIO_OS**"
-    ]
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "team": "Team",
+    "partners": "Partners",
+    "contact": "Contact"
   },
-    "main": {
-    "nav": {
-      "services": "서비스",
-      "projects": "프로젝트",
-      "designSystem": "디자인 시스템",
-      "partnership": "파트너십",
-      "contact": "문의"
+  "hero": {
+    "cards": {
+      "design": {
+        "title": "Design",
+        "tags": ["UI/UX", "Branding", "Detail page"]
+      },
+      "development": {
+        "title": "Development",
+        "tags": ["Web app", "Notion", "Automation"]
+      },
+      "marketing": {
+        "title": "Marketing",
+        "tags": ["Content", "Ads", "Shortform"]
+      }
     },
-    "services": {
-      "eyebrow": "SERVICE #01 — #04",
-      "headline": "검증된 네 개의 모듈을 조합해 드립니다",
-      "sub": "각 모듈은 이미 실무에서 여러 번 돌려본 작업 단위입니다. 필요한 것만 골라 쓰셔도 됩니다.",
-      "items": [
-        {
-          "key": "notion",
-          "index": "#01",
-          "label": "NOTION",
-          "title": "노션 시스템 설계",
-          "description": "흩어진 업무를 하나의 워크스페이스로 정리하고, 인수인계까지 가능한 구조로 만듭니다.",
-          "metric": "워크스페이스 40+건",
-          "metricSub": "평균 셋팅 3주 · 인수인계 문서 포함"
-        },
-        {
-          "key": "automation",
-          "index": "#02",
-          "label": "AUTOMATION",
-          "title": "자동화 워크플로우 · n8n",
-          "description": "반복해서 옮기던 데이터를 워크플로우로 옮기고 실패 처리까지 설계합니다.",
-          "metric": "크몽 126건 완료",
-          "metricSub": "수작업 시간 절감 · 모니터링 포함"
-        },
-        {
-          "key": "design",
-          "index": "#03",
-          "label": "DESIGN",
-          "title": "UI · 비주얼 디자인",
-          "description": "브랜드 톤에 맞는 화면과 비주얼 시스템을 직접 설계하고 제작합니다.",
-          "metric": "프로덕트 UI 15+건",
-          "metricSub": "브랜드 시스템 · 구현 스펙 전달"
-        },
-        {
-          "key": "web",
-          "index": "#04",
-          "label": "WEB",
-          "title": "홈페이지 제작 · Next.js",
-          "description": "기획부터 개발, 배포까지 Next.js 기반 웹사이트를 처음부터 만듭니다.",
-          "metric": "Next.js 사이트 20+건",
-          "metricSub": "성능 최적화 · 운영 이관 교육"
-        }
-      ]
-    },
-    "contact": {
-      "headline": "함께할 준비가 되셨다면",
-      "sub": "아이디어만 있어도 괜찮습니다. 어떤 단계든 편하게 연락 주세요.",
-      "cta": "이메일 보내기",
-      "email": "kimgreen.xoxo@gmail.com"
+    "headline": "혼자 다 하기엔\n아이디어가 아깝습니다",
+    "sub": "디자인 · 개발 · 마케팅을 **한 팀에서**.",
+    "stat": "크몽 자동화 **126건** · 만족도 **100%**"
+  },
+  "work": {
+    "label": "(01) Selected work",
+    "viewAll": "View all work",
+    "case": {
+      "problem": "문제",
+      "plan": "설계",
+      "build": "개발",
+      "result": "결과"
     }
+  },
+  "process": {
+    "label": "(02) Process",
+    "steps": {
+      "consult": {
+        "no": "01",
+        "title": "Consult",
+        "desc": "목표를 먼저 이해하고\n맞는 방향을 찾습니다."
+      },
+      "plan": {
+        "no": "02",
+        "title": "Plan",
+        "desc": "실행 가능한 전략으로\n분명한 로드맵을 세웁니다."
+      },
+      "design": {
+        "no": "03",
+        "title": "Design",
+        "desc": "직관적이고 의미 있는\n경험을 만듭니다."
+      },
+      "build": {
+        "no": "04",
+        "title": "Build",
+        "desc": "아이디어를 안정적이고\n확장 가능한 제품으로 만듭니다."
+      },
+      "grow": {
+        "no": "05",
+        "title": "Grow",
+        "desc": "데이터로 다듬으며\n계속 나아갑니다."
+      }
+    }
+  },
+  "team": {
+    "label": "(03) Team",
+    "viewAll": "Meet the team"
+  },
+  "contact": {
+    "headline": "아이디어가 있으신가요? 함께 만들어요.",
+    "sub": "아이디어부터 제품까지, 디자인 · 개발 · 마케팅을 한 팀에서.",
+    "startProject": "Start a project",
+    "partnership": "Partnership"
+  },
+  "footer": {
+    "email": "Email",
+    "github": "GitHub",
+    "copyright": "© {year} STUDIO_OS"
   }
 }

@@ -11,7 +11,8 @@ export type Service = "design" | "development" | "marketing";
 export type Work = {
   slug: string; // 주소에 들어감 → /ko/work/gym-pt
   featured: boolean; // true면 대표 5건 (홈 Selected work에 노출)
-  industry: L10n; // 업종명
+  title: L10n; // 카드·상세 페이지에 크게 들어가는 작업 제목
+  industry: L10n; // 업종명. 업체명 대신 쓰는 분류용 값
   summary: L10n; // 목록 카드에 들어갈 한 줄
   period: string; // 작업 기간. 예: "2026.09 – 2026.12"
   services: Service[]; // 들어간 모듈
@@ -33,10 +34,11 @@ export const work: Work[] = [
   {
     slug: "gym-pt",
     featured: true,
+    title: { ko: "헬스장 PT 운영 시스템", en: "Gym PT operations system" },
     industry: { ko: "헬스장", en: "Fitness studio" },
     summary: {
-      ko: "회원·트레이너·회원권·수업을 한곳에서 돌리는 PT 운영 시스템",
-      en: "A PT operations system that runs members, trainers, passes, and sessions in one place",
+      ko: "카카오 알림톡을 붙인 노션 기반 헬스장 PT 관리 시스템",
+      en: "Notion-based system with KakaoTalk notifications for gym PT management.",
     },
     period: "2026.09 – 2026.12",
     services: ["design", "development"],
@@ -65,11 +67,18 @@ export const work: Work[] = [
   {
     slug: "content-automation",
     featured: true,
-    industry: { ko: "콘텐츠 자동화 제품", en: "Content automation product" },
-    summary: TODO,
+    title: { ko: "콘텐츠 자동화 제품", en: "Content automation product" },
+    industry: { ko: "콘텐츠 제작", en: "Content production" },
+    summary: {
+      ko: "AI로 콘텐츠를 생성하고 자동으로 업로드하는 시스템",
+      en: "AI-powered content generation and auto-upload system.",
+    },
     period: "TODO",
     services: ["development"],
-    tags: [],
+    tags: [
+      { ko: "AI", en: "AI" },
+      { ko: "Automation", en: "Automation" },
+    ],
     problem: TODO,
     plan: TODO,
     build: TODO,
@@ -78,11 +87,18 @@ export const work: Work[] = [
   {
     slug: "beauty-portal",
     featured: true,
+    title: { ko: "뷰티 사업 관리자 포털", en: "Beauty business admin portal" },
     industry: { ko: "뷰티", en: "Beauty" },
-    summary: TODO,
+    summary: {
+      ko: "뷰티 사업의 매출과 지출을 한 화면에서 보는 대시보드",
+      en: "Sales and expense dashboard for beauty business.",
+    },
     period: "TODO",
     services: ["design", "development"],
-    tags: [],
+    tags: [
+      { ko: "Dashboard", en: "Dashboard" },
+      { ko: "Web app", en: "Web app" },
+    ],
     problem: TODO,
     plan: TODO,
     build: TODO,
@@ -91,11 +107,21 @@ export const work: Work[] = [
   {
     slug: "hvac-hub",
     featured: true,
+    title: {
+      ko: "영국 HVAC 업체 운영 허브",
+      en: "Operations hub for a UK HVAC company",
+    },
     industry: { ko: "영국 HVAC 설비", en: "HVAC services (UK)" },
-    summary: TODO,
+    summary: {
+      ko: "HVAC 서비스 업체의 작업·고객·문서를 묶은 노션 운영 허브",
+      en: "Notion-based operations hub for HVAC service company.",
+    },
     period: "TODO",
     services: ["design", "development"],
-    tags: [],
+    tags: [
+      { ko: "Notion", en: "Notion" },
+      { ko: "Operations", en: "Operations" },
+    ],
     problem: TODO,
     plan: TODO,
     build: TODO,
@@ -104,7 +130,11 @@ export const work: Work[] = [
   {
     slug: "atlas-concept",
     featured: true,
-    industry: { ko: "프로덕트 디자인 콘셉트 (Atlas)", en: "Product design concept (Atlas)" },
+    title: {
+      ko: "프로덕트 디자인 콘셉트 (Atlas)",
+      en: "Product design concept (Atlas)",
+    },
+    industry: { ko: "자체 콘셉트", en: "In-house concept" },
     summary: TODO,
     period: "TODO",
     services: ["design"],
@@ -119,6 +149,7 @@ export const work: Work[] = [
   {
     slug: "academy-class",
     featured: false,
+    title: { ko: "학원 수업관리", en: "Academy class management" },
     industry: { ko: "학원", en: "Private academy" },
     summary: TODO,
     period: "TODO",
@@ -132,6 +163,7 @@ export const work: Work[] = [
   {
     slug: "solo-center-crm",
     featured: false,
+    title: { ko: "1인 센터 CRM", en: "CRM for a solo-run studio" },
     industry: { ko: "1인 센터", en: "Solo-run studio" },
     summary: TODO,
     period: "TODO",
@@ -145,6 +177,10 @@ export const work: Work[] = [
   {
     slug: "detail-page-automation",
     featured: false,
+    title: {
+      ko: "쇼핑몰 상세페이지 자동화",
+      en: "Product detail page automation",
+    },
     industry: { ko: "쇼핑몰", en: "Online store" },
     summary: TODO,
     period: "TODO",
@@ -158,7 +194,8 @@ export const work: Work[] = [
   {
     slug: "ai-marketing-agent",
     featured: false,
-    industry: { ko: "AI 마케팅 에이전트", en: "AI marketing agent" },
+    title: { ko: "AI 마케팅 에이전트", en: "AI marketing agent" },
+    industry: { ko: "마케팅", en: "Marketing" },
     summary: TODO,
     period: "TODO",
     services: ["development", "marketing"],
@@ -171,6 +208,7 @@ export const work: Work[] = [
   {
     slug: "consulting-site",
     featured: false,
+    title: { ko: "컨설팅 홈페이지", en: "Consulting website" },
     industry: { ko: "컨설팅", en: "Consulting" },
     summary: TODO,
     period: "TODO",
@@ -184,6 +222,7 @@ export const work: Work[] = [
   {
     slug: "shop-design-shorts",
     featured: false,
+    title: { ko: "쇼핑몰 디자인 · 쇼츠", en: "Online store design & shorts" },
     industry: { ko: "쇼핑몰", en: "Online store" },
     summary: TODO,
     period: "TODO",
