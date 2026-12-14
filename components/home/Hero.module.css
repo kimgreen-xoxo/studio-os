@@ -137,10 +137,20 @@
   color: var(--text);
 }
 
-/* 태블릿: 3열 → 2열, 검정 카드는 두 칸을 그대로 차지 */
+/* 태블릿: 3열 → 2열.
+   이 폭에서는 카드 순서를 (디자인·개발) (마케팅·숫자) (검정 2칸)으로 바꿔
+   빈 칸이 생기지 않게 함. 화면에 보이는 순서만 바뀌고 HTML 순서는 그대로임 */
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat {
+    order: 1;
+  }
+
+  .black {
+    order: 2;
   }
 }
 
