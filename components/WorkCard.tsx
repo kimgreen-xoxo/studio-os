@@ -27,6 +27,8 @@ export function WorkCard({
       <ArrowUpRight className={styles.arrow} />
 
       <div>
+        {/* 업종을 제목 위에 작게 — 요약을 아직 안 쓴 카드도 비어 보이지 않음 */}
+        <p className={styles.industry}>{item.industry[locale]}</p>
         <h3 className={styles.title}>{item.title[locale]}</h3>
         {/* 아직 요약을 안 쓴 작업은 설명 줄 자체를 비워 둠 (TODO가 보이지 않도록) */}
         {isFilled(item.summary, locale) ? (
