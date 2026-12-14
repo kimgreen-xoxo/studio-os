@@ -1,0 +1,98 @@
+/* 화면 위쪽에 달라붙는(sticky) 바깥 틀. 좌우 여백은 전역 토큰을 씀 */
+.header {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
+  max-width: 1440px;
+  margin: 16px auto 0;
+  padding: 0 var(--page-pad);
+}
+
+/* 회색 알약 바 */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 10px 10px 10px 28px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.link {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.link:hover {
+  opacity: 0.55;
+}
+
+/* 메뉴와 언어 전환 사이의 세로 구분선 */
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+.locale {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.localeActive {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.localeSlash,
+.localeIdle {
+  color: var(--text-sub);
+}
+
+.localeIdle:hover {
+  color: var(--text);
+}
+
+/* 흰 알약 버튼 */
+.contact {
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 11px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 좁은 화면에서는 가운데 메뉴와 구분선을 감춰 가로 스크롤을 막음 */
+@media (max-width: 720px) {
+  .menu,
+  .divider {
+    display: none;
+  }
+
+  .bar {
+    padding-left: 20px;
+  }
+}
