@@ -94,7 +94,7 @@
   },
   "pages": {
     "work": {
-      "label": "(01) Work",
+      "label": "Work",
       "headline": "What we have built",
       "sub": "The industry and the problem change; the process does not. Problem → Plan → Build → Result.",
       "featuredLabel": "Selected work",
@@ -105,7 +105,7 @@
       "back": "Back to all work"
     },
     "services": {
-      "label": "(02) Services",
+      "label": "Services",
       "headline": "Take only what you need",
       "sub": "Design, development, and marketing from one team. You don't have to use all three.",
       "items": {
@@ -120,7 +120,7 @@
       "empty": "Team profiles are on the way. Take a look at our work in the meantime."
     },
     "partners": {
-      "label": "(04) Partners",
+      "label": "Partners",
       "headline": "Have the idea but no team to build it?",
       "sub": "We join people who know their industry as a technical partner, and build the business together.",
       "items": {
@@ -139,7 +139,7 @@
       }
     },
     "contact": {
-      "label": "(05) Contact",
+      "label": "Contact",
       "headline": "Tell us about your project",
       "sub": "An idea is enough to start. Just send us an email.",
       "emailLabel": "Send an email"
