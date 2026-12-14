@@ -7,7 +7,39 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 디자인 토큰 — 색·글꼴·모서리·여백을 여기 한 곳에서만 정함.
+   각 CSS Module에서는 var(--bg) 처럼 꺼내 쓰기만 함 */
+:root {
+  /* 색: 흑백 모노톤만. 컬러 액센트 없음 */
+  --bg: #ffffff;        /* 기본 배경 */
+  --bg-sub: #f8f8f8;    /* 살짝 눌린 배경 */
+  --card: #ededed;      /* 회색 카드 */
+  --line: #c7c7c7;      /* 구분선·테두리 */
+  --text: #000000;      /* 본문 글자 + 키컬러(버튼·링크·선택 상태) */
+  --text-sub: #6b6b6b;  /* 보조 설명 글자 */
+
+  /* 글꼴: 본문은 Pretendard, 섹션 라벨·숫자만 고정폭 */
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* 카드 모서리와 여백 — 섹션마다 다른 값을 쓰지 않도록 기준을 하나로 */
+  --radius: 24px;
+  --section-gap: 120px;
+  --page-pad: 24px;
+}
+
 body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  /* 글자 테두리를 얇게 렌더링해서 덜 뭉개 보이게 함 */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 제목·문단의 브라우저 기본 여백 제거.
+   안 지우면 카드 안에서 위아래 간격이 제멋대로 벌어짐 */
+h1, h2, h3, h4, p {
   margin: 0;
 }
 
@@ -16,16 +48,8 @@ a {
   text-decoration: none;
 }
 
-:root {
-  --color-bg: #fffbf0;
-  --color-ink: #31312f;
-  --color-signal: #2f5fff;
-  --color-line: #c9c2b0;
-  --color-surface: #1f1e23;
-  --color-muted: #8b8891;
-}
-
-body {
-  background: var(--color-bg);
-  color: var(--color-ink);
+/* 드래그로 글자를 선택했을 때도 흑백 유지 */
+::selection {
+  background: var(--text);
+  color: var(--bg);
 }
