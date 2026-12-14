@@ -12,17 +12,19 @@
   padding: 32px;
 }
 
+/* 오브제마다 세로 비율이 달라서, 상자 높이를 고정해야 카드 3개의 제목 줄이 맞음 */
 .objectBox {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 0 24px;
+  height: 180px;
+  margin-bottom: 24px;
 }
 
 .object {
-  width: 70%;
-  max-width: 200px;
-  height: auto;
+  width: auto;
+  max-width: 180px;
+  max-height: 100%;
 }
 
 .title {
