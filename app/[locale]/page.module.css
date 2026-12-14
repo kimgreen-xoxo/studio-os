@@ -1,0 +1,16 @@
+/* 홈 전체 폭과 섹션 사이 간격을 여기서 한 번에 관리함 */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+/* 모바일에서는 섹션 간격을 줄여 스크롤이 과하게 길어지지 않게 함 */
+@media (max-width: 680px) {
+  .main {
+    gap: 72px;
+  }
+}

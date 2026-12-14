@@ -35,6 +35,8 @@ body {
   font-family: var(--font-sans);
   /* 글자 테두리를 얇게 렌더링해서 덜 뭉개 보이게 함 */
   -webkit-font-smoothing: antialiased;
+  /* 한글이 단어 중간에서 잘리지 않고 띄어쓰기 단위로 줄바꿈되게 함 */
+  word-break: keep-all;
 }
 
 /* 제목·문단의 브라우저 기본 여백 제거.

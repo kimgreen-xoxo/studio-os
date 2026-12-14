@@ -26,15 +26,15 @@ const svgProps = {
  */
 export function LayersObject({ className }: ObjectProps) {
   // 판 한 장의 반너비·반높이·두께
-  const halfW = 62;
-  const halfH = 31;
-  const depth = 9;
+  const halfW = 58;
+  const halfH = 26;
+  const depth = 8;
 
   // 판 3장의 중심 y 좌표
-  const levels = [44, 90, 136];
+  const levels = [40, 98, 156];
 
   return (
-    <svg viewBox="0 0 220 190" className={className} {...svgProps}>
+    <svg viewBox="0 0 220 205" className={className} {...svgProps}>
       {levels.map((cy) => (
         <g key={cy}>
           {/* 윗면 (마름모) */}
@@ -143,6 +143,19 @@ export function CubeObject({ className }: ObjectProps) {
       {spokes.map((d) => (
         <path key={d} d={d} />
       ))}
+    </svg>
+  );
+}
+
+/**
+ * 카드 오른쪽 위에 들어가는 ↗ 화살표 아이콘.
+ * 오브제와 같은 선 굵기를 쓰려고 이 파일에 함께 둠.
+ */
+export function ArrowUpRight({ className }: ObjectProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...svgProps}>
+      <path d="M7 17 L17 7" />
+      <path d="M8.5 7 H17 V15.5" />
     </svg>
   );
 }
