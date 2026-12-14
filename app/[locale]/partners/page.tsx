@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { Contact } from "@/components/home/Contact";
 import styles from "./page.module.css";
 
-const ITEMS = ["join", "whitelabel", "operate"] as const;
+const ITEMS = ["cofound", "revshare", "operate"] as const;
 
 // 기술 파트너 제안 페이지
 export default async function Partners({

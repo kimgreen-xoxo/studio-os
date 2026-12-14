@@ -110,7 +110,7 @@
       "sub": "Design, development, and marketing from one team. You don't have to use all three.",
       "items": {
         "design": "We set the brand tone and design screens your team can actually use. UI/UX, branding, detail pages.",
-        "development": "We build web services, internal systems, and automation for repetitive work — from planning to handover.",
+        "development": "We build web services, internal systems, and automation for repetitive work — from planning to day-to-day operation.",
         "marketing": "We make sure what we built gets used, through content, ads, and short-form video."
       }
     },
@@ -121,20 +121,20 @@
     },
     "partners": {
       "label": "(04) Partners",
-      "headline": "Looking for a technical partner?",
-      "sub": "We work with agencies and studios as a team, not as individual contractors.",
+      "headline": "Have the idea but no team to build it?",
+      "sub": "We join people who know their industry as a technical partner, and build the business together.",
       "items": {
-        "join": {
-          "title": "Join as a team",
-          "desc": "We step into projects that need design or development capacity, as a team."
+        "cofound": {
+          "title": "Co-founding",
+          "desc": "We add design, development, and marketing to your idea and industry experience, and start it together."
         },
-        "whitelabel": {
-          "title": "White label",
-          "desc": "We also take on work that ships under our partner's name."
+        "revshare": {
+          "title": "Revenue sharing",
+          "desc": "We keep the upfront cost low and share in the results instead."
         },
         "operate": {
           "title": "Long-term operation",
-          "desc": "We keep running and improving what we built after launch."
+          "desc": "After launch we keep running, improving, and marketing it with you."
         }
       }
     },
