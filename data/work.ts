@@ -279,3 +279,20 @@ export const work: Work[] = [
     result: TODO,
   },
 ];
+
+/**
+ * 아직 내용을 안 채운 칸인지 판단함.
+ * 화면에서는 이 함수가 false를 주는 항목을 아예 그리지 않아, 방문자에게 TODO가 보이지 않음.
+ */
+export function isFilled(value: L10n | string, locale: "ko" | "en" = "ko") {
+  const text = typeof value === "string" ? value : value[locale];
+  return text.trim().length > 0 && !text.trim().startsWith("TODO");
+}
+
+/**
+ * 문장 중간에 메모로 남겨둔 "(TODO: ...)" 부분만 지워서 보여줌.
+ * 예) "운영 중입니다. (TODO: 효과 수치)" → "운영 중입니다."
+ */
+export function stripTodo(text: string) {
+  return text.replace(/\s*\(\s*TODO[^)]*\)/gi, "").trim();
+}

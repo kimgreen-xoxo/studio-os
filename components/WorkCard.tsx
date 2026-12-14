@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/Objects";
-import type { Work } from "@/data/work";
+import { isFilled, stripTodo, type Work } from "@/data/work";
 import styles from "./WorkCard.module.css";
 
 export function WorkCard({
@@ -28,7 +28,10 @@ export function WorkCard({
 
       <div>
         <h3 className={styles.title}>{item.title[locale]}</h3>
-        <p className={styles.summary}>{item.summary[locale]}</p>
+        {/* 아직 요약을 안 쓴 작업은 설명 줄 자체를 비워 둠 (TODO가 보이지 않도록) */}
+        {isFilled(item.summary, locale) ? (
+          <p className={styles.summary}>{stripTodo(item.summary[locale])}</p>
+        ) : null}
 
         <ul className={styles.tags}>
           {item.tags.map((tag) => (

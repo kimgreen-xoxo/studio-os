@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Page } from "@/components/Page";
 import { routing } from "@/i18n/routing";
-import { work } from "@/data/work";
+import { work, isFilled, stripTodo } from "@/data/work";
 import styles from "./page.module.css";
 
 // 미리 만들어둘 주소 목록을 Next.js에 알려줌 → /ko/work/gym-pt 같은 페이지가 정적으로 생성됨
@@ -31,13 +31,16 @@ export default async function WorkDetail({
   const tCase = await getTranslations("work.case");
   const lang = locale as "ko" | "en";
 
-  // 문제 → 설계 → 개발 → 결과 네 단락을 한 배열로 묶어 아래에서 반복 출력
+  // 문제 → 설계 → 개발 → 결과 네 단락.
+  // 아직 안 채운 칸(TODO)은 걸러내서 방문자에게 보이지 않게 함
   const sections = [
-    { key: "problem", body: item.problem[lang] },
-    { key: "plan", body: item.plan[lang] },
-    { key: "build", body: item.build[lang] },
-    { key: "result", body: item.result[lang] },
-  ] as const;
+    { key: "problem", body: item.problem },
+    { key: "plan", body: item.plan },
+    { key: "build", body: item.build },
+    { key: "result", body: item.result },
+  ]
+    .filter((section) => isFilled(section.body, lang))
+    .map((section) => ({ key: section.key, body: stripTodo(section.body[lang]) }));
 
   return (
     <Page>
@@ -47,13 +50,17 @@ export default async function WorkDetail({
         </Link>
 
         <h1 className={styles.title}>{item.title[lang]}</h1>
-        <p className={styles.summary}>{item.summary[lang]}</p>
+        {isFilled(item.summary, lang) ? (
+          <p className={styles.summary}>{stripTodo(item.summary[lang])}</p>
+        ) : null}
 
         <dl className={styles.meta}>
-          <div className={styles.metaItem}>
-            <dt className={styles.metaKey}>{t("period")}</dt>
-            <dd className={styles.metaValue}>{item.period}</dd>
-          </div>
+          {isFilled(item.period) ? (
+            <div className={styles.metaItem}>
+              <dt className={styles.metaKey}>{t("period")}</dt>
+              <dd className={styles.metaValue}>{item.period}</dd>
+            </div>
+          ) : null}
           <div className={styles.metaItem}>
             <dt className={styles.metaKey}>{t("services")}</dt>
             {/* services는 "design" 같은 영문 키라 첫 글자만 대문자로 바꿔 보여줌 */}
