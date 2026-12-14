@@ -14,7 +14,7 @@ export type Work = {
   title: L10n; // 카드·상세 페이지에 크게 들어가는 작업 제목
   industry: L10n; // 업종명. 업체명 대신 쓰는 분류용 값
   summary: L10n; // 목록 카드에 들어갈 한 줄
-  period: string; // 작업 기간. 예: "2026.09 – 2026.12"
+  period: L10n; // 작업 기간. 진행 중 표기가 언어마다 달라서 쌍으로 둠
   services: Service[]; // 들어간 모듈
   tags: L10n[]; // 알약 태그(사용 도구). 한글로만 부르는 도구가 있어 번역 쌍으로 둠
 
@@ -40,7 +40,7 @@ export const work: Work[] = [
       ko: "카카오 알림톡을 붙인 노션 기반 헬스장 PT 관리 시스템",
       en: "Notion-based system with KakaoTalk notifications for gym PT management.",
     },
-    period: "2026.09 – 2026.12",
+    period: { ko: "2026.09 – 2026.12", en: "2026.09 – 2026.12" },
     services: ["design", "development"],
     tags: [
       { ko: "Notion", en: "Notion" },
@@ -73,7 +73,7 @@ export const work: Work[] = [
       ko: "키워드만 넣으면 카드뉴스와 숏폼 영상을 만들어 SNS 3개 채널에 자동으로 올리는 콘텐츠 제품",
       en: "A product that turns a keyword into card news and short-form video, then posts it to three social channels automatically.",
     },
-    period: "2026.05 –",
+    period: { ko: "2026.05 – 진행 중", en: "2026.05 – Ongoing" },
     services: ["development"],
     tags: [
       { ko: "Next.js", en: "Next.js" },
@@ -107,7 +107,7 @@ export const work: Work[] = [
       ko: "화장품 브랜드의 매출 · 광고 효율 · 선급금을 한 화면에서 확인하는 관리자 포털",
       en: "An admin portal that shows a cosmetics brand's revenue, ad efficiency, and advance payments on one screen.",
     },
-    period: "2026.08 – 2026.10",
+    period: { ko: "2026.08 – 2026.10", en: "2026.08 – 2026.10" },
     services: ["design", "development"],
     tags: [
       { ko: "Next.js", en: "Next.js" },
@@ -145,7 +145,7 @@ export const work: Work[] = [
       ko: "영국 냉난방 설치 · 유지보수 업체의 판매 · 설치 · 유지보수 업무를 하나로 묶은 노션 운영 시스템",
       en: "A Notion operations system that ties together sales, installation, and maintenance for a UK heating and cooling company.",
     },
-    period: "2026.07 –",
+    period: { ko: "2026.07 – 진행 중", en: "2026.07 – Ongoing" },
     services: ["design", "development"],
     tags: [
       { ko: "Notion", en: "Notion" },
@@ -174,7 +174,7 @@ export const work: Work[] = [
       ko: "SaaS 운영 대시보드와 AI 에이전트 실시간 화면을 설계한 프로덕트 디자인 콘셉트 (개인 콘셉트 작업)",
       en: "A product design concept for a SaaS operations dashboard and a live view of AI agents (self-initiated concept work).",
     },
-    period: "2026.11",
+    period: { ko: "2026.11", en: "2026.11" },
     services: ["design"],
     tags: [{ ko: "Figma", en: "Figma" }],
     problem: {
@@ -199,7 +199,7 @@ export const work: Work[] = [
     title: { ko: "학원 수업관리", en: "Academy class management" },
     industry: { ko: "학원", en: "Private academy" },
     summary: TODO,
-    period: "TODO",
+    period: TODO,
     services: ["development"],
     tags: [],
     problem: TODO,
@@ -213,7 +213,7 @@ export const work: Work[] = [
     title: { ko: "1인 센터 CRM", en: "CRM for a solo-run studio" },
     industry: { ko: "1인 센터", en: "Solo-run studio" },
     summary: TODO,
-    period: "TODO",
+    period: TODO,
     services: ["development"],
     tags: [],
     problem: TODO,
@@ -230,7 +230,7 @@ export const work: Work[] = [
     },
     industry: { ko: "쇼핑몰", en: "Online store" },
     summary: TODO,
-    period: "TODO",
+    period: TODO,
     services: ["development", "marketing"],
     tags: [],
     problem: TODO,
@@ -244,7 +244,7 @@ export const work: Work[] = [
     title: { ko: "AI 마케팅 에이전트", en: "AI marketing agent" },
     industry: { ko: "마케팅", en: "Marketing" },
     summary: TODO,
-    period: "TODO",
+    period: TODO,
     services: ["development", "marketing"],
     tags: [],
     problem: TODO,
@@ -258,7 +258,7 @@ export const work: Work[] = [
     title: { ko: "컨설팅 홈페이지", en: "Consulting website" },
     industry: { ko: "컨설팅", en: "Consulting" },
     summary: TODO,
-    period: "TODO",
+    period: TODO,
     services: ["design", "development"],
     tags: [],
     problem: TODO,
@@ -272,7 +272,7 @@ export const work: Work[] = [
     title: { ko: "쇼핑몰 디자인 · 쇼츠", en: "Online store design & shorts" },
     industry: { ko: "쇼핑몰", en: "Online store" },
     summary: TODO,
-    period: "TODO",
+    period: TODO,
     services: ["design", "marketing"],
     tags: [],
     problem: TODO,
@@ -292,7 +292,7 @@ export const work: Work[] = [
       ko: "업종 키워드로 30초 홍보영상을 제작하는 표준 포맷. AI 영상 생성, 한국어 나레이션, 9:16 · 16:9 두 비율로 제작. 뷰티 · 부동산 상담 · 법률 업종 작업.",
       en: "A standard format that turns an industry keyword into a 30-second promo video. AI-generated footage, Korean narration, delivered in both 9:16 and 16:9. Produced for beauty, real estate consulting, and legal clients.",
     },
-    period: "TODO",
+    period: TODO,
     services: ["marketing"],
     tags: [
       { ko: "Shortform", en: "Shortform" },
@@ -313,7 +313,7 @@ export const work: Work[] = [
       ko: "여러 사람이 동시에 그리는 화이트보드의 화면을 개선하고, 브라우저 음성 통화 기능을 추가함. Express, React, Socket.io, WebRTC 사용.",
       en: "Reworked the interface of a whiteboard that several people draw on at once, and added in-browser voice calls. Built with Express, React, Socket.io, and WebRTC.",
     },
-    period: "TODO",
+    period: TODO,
     services: ["development"],
     tags: [
       { ko: "Web app", en: "Web app" },

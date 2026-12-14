@@ -55,10 +55,10 @@ export default async function WorkDetail({
         ) : null}
 
         <dl className={styles.meta}>
-          {isFilled(item.period) ? (
+          {isFilled(item.period, lang) ? (
             <div className={styles.metaItem}>
               <dt className={styles.metaKey}>{t("period")}</dt>
-              <dd className={styles.metaValue}>{item.period}</dd>
+              <dd className={styles.metaValue}>{item.period[lang]}</dd>
             </div>
           ) : null}
           <div className={styles.metaItem}>
