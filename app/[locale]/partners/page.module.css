@@ -19,10 +19,14 @@
   color: var(--text-sub);
 }
 
+/* 제목이 한 줄인 카드와 두 줄인 카드가 섞여도 설명 줄 높이가 맞도록 두 줄 높이를 확보함
+   (영문은 "Long-term operation"처럼 두 줄로 넘어가는 제목이 있음) */
 .title {
   margin-top: 14px;
+  min-height: 2.4em;
   font-size: 24px;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
