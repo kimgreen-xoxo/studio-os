@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "pretendard/dist/web/static/pretendard.css"; 
 import "../globals.css"; 
-import { Preloader } from "./Preloader";
 
 export const metadata: Metadata = {
   title: "STUDIO_OS",
@@ -35,11 +34,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="h-full">
-      <body className="min-h-full antialiased">
-        {/* 이 컴포넌트 덕분에 하위 모든 컴포넌트가 번역 함수(useTranslations)를 쓸 수 있음 */}
+    <html lang={locale}>
+      <body>
+        {/* 이 Provider 덕분에 하위 모든 컴포넌트가 번역 함수(useTranslations)를 쓸 수 있음 */}
         <NextIntlClientProvider messages={messages}>
-          <Preloader />
           {children}
         </NextIntlClientProvider>
       </body>
