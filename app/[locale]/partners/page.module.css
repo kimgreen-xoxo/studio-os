@@ -41,4 +41,10 @@
   .grid {
     grid-template-columns: 1fr;
   }
+
+  /* 카드가 한 줄에 하나씩 쌓이면 서로 높이를 맞출 필요가 없으므로
+     제목 아래 빈 공간이 생기지 않게 두 줄 확보를 해제함 */
+  .title {
+    min-height: 0;
+  }
 }
