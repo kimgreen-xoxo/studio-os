@@ -145,7 +145,7 @@ export const work: Work[] = [
     result: TODO,
   },
 
-  // ───────────────────────── 기타 6건 ─────────────────────────
+  // ───────────────────────── 기타 8건 ─────────────────────────
   {
     slug: "academy-class",
     featured: false,
@@ -228,6 +228,51 @@ export const work: Work[] = [
     period: "TODO",
     services: ["design", "marketing"],
     tags: [],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "shortform-video",
+    featured: false,
+    title: { ko: "키워드 숏폼 홍보영상", en: "Keyword-based short-form promo video" },
+    industry: {
+      ko: "뷰티 · 부동산 상담 · 법률",
+      en: "Beauty, real estate consulting, legal",
+    },
+    summary: {
+      ko: "업종 키워드로 30초 홍보영상을 제작하는 표준 포맷. AI 영상 생성, 한국어 나레이션, 9:16 · 16:9 두 비율로 제작. 뷰티 · 부동산 상담 · 법률 업종 작업.",
+      en: "A standard format that turns an industry keyword into a 30-second promo video. AI-generated footage, Korean narration, delivered in both 9:16 and 16:9. Produced for beauty, real estate consulting, and legal clients.",
+    },
+    period: "TODO",
+    services: ["marketing"],
+    tags: [
+      { ko: "Shortform", en: "Shortform" },
+      { ko: "Video", en: "Video" },
+      { ko: "AI", en: "AI" },
+    ],
+    problem: TODO,
+    plan: TODO,
+    build: TODO,
+    result: TODO,
+  },
+  {
+    slug: "realtime-whiteboard",
+    featured: false,
+    title: { ko: "실시간 협업 화이트보드", en: "Realtime collaborative whiteboard" },
+    industry: { ko: "협업 도구", en: "Collaboration tool" },
+    summary: {
+      ko: "여러 사람이 동시에 그리는 화이트보드의 화면을 개선하고, 브라우저 음성 통화 기능을 추가함. Express, React, Socket.io, WebRTC 사용.",
+      en: "Reworked the interface of a whiteboard that several people draw on at once, and added in-browser voice calls. Built with Express, React, Socket.io, and WebRTC.",
+    },
+    period: "TODO",
+    services: ["development"],
+    tags: [
+      { ko: "Web app", en: "Web app" },
+      { ko: "Realtime", en: "Realtime" },
+      { ko: "WebRTC", en: "WebRTC" },
+    ],
     problem: TODO,
     plan: TODO,
     build: TODO,
