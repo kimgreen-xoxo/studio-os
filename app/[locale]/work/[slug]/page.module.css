@@ -1,0 +1,91 @@
+.intro {
+  padding-top: 76px;
+  max-width: 820px;
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.title {
+  margin-top: 20px;
+  font-size: clamp(30px, 4.2vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.summary {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+/* 기간 · 분야 · 도구를 한 줄에 늘어놓는 정보 목록 */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metaKey {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.metaValue {
+  margin: 0;
+  font-size: 15px;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sectionNo {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.body {
+  margin-top: 14px;
+  max-width: 820px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-sub);
+}

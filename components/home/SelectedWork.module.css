@@ -40,72 +40,12 @@
   gap: 16px;
 }
 
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 28px;
-  min-height: 230px;
-  color: var(--text);
-}
-
-.card:hover {
-  background: var(--bg-sub);
-  outline: 1px solid var(--line);
-}
-
-.big {
+.spanRows {
   grid-row: span 2;
-  min-height: 480px;
 }
 
-/* 마지막(네 번째) 카드는 아래 줄에서 두 칸을 차지 */
-.card:nth-child(4) {
+.spanCols {
   grid-column: span 2;
-}
-
-.arrow {
-  position: absolute;
-  top: 26px;
-  right: 26px;
-  width: 20px;
-  height: 20px;
-}
-
-.title {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.big .title {
-  font-size: 28px;
-}
-
-.summary {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--text-sub);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tag {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 12px;
 }
 
 @media (max-width: 1000px) {
@@ -113,13 +53,8 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .big {
+  .spanRows {
     grid-row: auto;
-    grid-column: span 2;
-    min-height: 300px;
-  }
-
-  .card:nth-child(4) {
     grid-column: span 2;
   }
 }
@@ -129,8 +64,9 @@
     grid-template-columns: 1fr;
   }
 
-  .big,
-  .card:nth-child(4) {
+  .spanRows,
+  .spanCols {
+    grid-row: auto;
     grid-column: auto;
   }
 }

@@ -1,0 +1,14 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad) 40px;
+}
+
+@media (max-width: 680px) {
+  .main {
+    gap: 56px;
+  }
+}

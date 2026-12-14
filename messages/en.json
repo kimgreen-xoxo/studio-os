@@ -10,15 +10,27 @@
     "cards": {
       "design": {
         "title": "Design",
-        "tags": ["UI/UX", "Branding", "Detail page"]
+        "tags": [
+          "UI/UX",
+          "Branding",
+          "Detail page"
+        ]
       },
       "development": {
         "title": "Development",
-        "tags": ["Web app", "Notion", "Automation"]
+        "tags": [
+          "Web app",
+          "Notion",
+          "Automation"
+        ]
       },
       "marketing": {
         "title": "Marketing",
-        "tags": ["Content", "Ads", "Shortform"]
+        "tags": [
+          "Content",
+          "Ads",
+          "Shortform"
+        ]
       }
     },
     "headline": "Your idea\ndeserves a team.",
@@ -79,5 +91,58 @@
     "email": "Email",
     "github": "GitHub",
     "copyright": "© {year} STUDIO_OS"
+  },
+  "pages": {
+    "work": {
+      "label": "(01) Work",
+      "headline": "What we have built",
+      "sub": "The industry and the problem change; the process does not. Problem → Plan → Build → Result.",
+      "featuredLabel": "Selected work",
+      "otherLabel": "More work",
+      "period": "Period",
+      "services": "Services",
+      "tools": "Tools",
+      "back": "Back to all work"
+    },
+    "services": {
+      "label": "(02) Services",
+      "headline": "Take only what you need",
+      "sub": "Design, development, and marketing from one team. You don't have to use all three.",
+      "items": {
+        "design": "We set the brand tone and design screens your team can actually use. UI/UX, branding, detail pages.",
+        "development": "We build web services, internal systems, and automation for repetitive work — from planning to handover.",
+        "marketing": "We make sure what we built gets used, through content, ads, and short-form video."
+      }
+    },
+    "team": {
+      "headline": "One team, start to finish",
+      "sub": "Design, development, and marketing are not handed off between teams.",
+      "empty": "Team profiles are on the way. Take a look at our work in the meantime."
+    },
+    "partners": {
+      "label": "(04) Partners",
+      "headline": "Looking for a technical partner?",
+      "sub": "We work with agencies and studios as a team, not as individual contractors.",
+      "items": {
+        "join": {
+          "title": "Join as a team",
+          "desc": "We step into projects that need design or development capacity, as a team."
+        },
+        "whitelabel": {
+          "title": "White label",
+          "desc": "We also take on work that ships under our partner's name."
+        },
+        "operate": {
+          "title": "Long-term operation",
+          "desc": "We keep running and improving what we built after launch."
+        }
+      }
+    },
+    "contact": {
+      "label": "(05) Contact",
+      "headline": "Tell us about your project",
+      "sub": "An idea is enough to start. Just send us an email.",
+      "emailLabel": "Send an email"
+    }
   }
 }

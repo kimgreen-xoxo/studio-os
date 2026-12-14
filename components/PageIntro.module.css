@@ -1,0 +1,25 @@
+.intro {
+  padding: 76px 0 8px;
+  max-width: 760px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.headline {
+  margin-top: 16px;
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}

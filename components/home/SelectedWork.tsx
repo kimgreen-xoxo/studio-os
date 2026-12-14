@@ -1,9 +1,10 @@
 // (01) Selected work — 큰 카드 1 + 작은 카드 3 벤토.
-// 데이터는 data/work.ts의 featured(대표) 항목에서 가져옴.
+// 카드 자체는 /work 목록과 같은 WorkCard를 쓰고, 여기서는 배치(몇 칸을 차지할지)만 정함.
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight } from "@/components/Objects";
+import { WorkCard } from "@/components/WorkCard";
 import { work } from "@/data/work";
 import styles from "./SelectedWork.module.css";
 
@@ -27,27 +28,20 @@ export function SelectedWork() {
 
       <div className={styles.grid}>
         {items.map((item, index) => (
-          <Link
+          <WorkCard
             key={item.slug}
-            href={`/${locale}/work/${item.slug}`}
-            /* 첫 번째 항목만 큰 카드 */
-            className={index === 0 ? `${styles.card} ${styles.big}` : styles.card}
-          >
-            <ArrowUpRight className={styles.arrow} />
-
-            <div className={styles.body}>
-              <h3 className={styles.title}>{item.title[locale]}</h3>
-              <p className={styles.summary}>{item.summary[locale]}</p>
-
-              <ul className={styles.tags}>
-                {item.tags.map((tag) => (
-                  <li key={tag.en} className={styles.tag}>
-                    {tag[locale]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Link>
+            item={item}
+            locale={locale}
+            /* 첫 번째는 두 줄을 차지하는 큰 카드, 마지막은 두 칸을 차지해 좌우 높이를 맞춤 */
+            big={index === 0}
+            className={
+              index === 0
+                ? styles.spanRows
+                : index === 3
+                  ? styles.spanCols
+                  : undefined
+            }
+          />
         ))}
       </div>
     </section>
