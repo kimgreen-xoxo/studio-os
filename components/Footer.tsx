@@ -16,9 +16,6 @@ export function Footer() {
       <span className={styles.logo}>STUDIO_OS</span>
 
       <nav className={styles.links}>
-        <a href={`mailto:${site.email}`} className={styles.link}>
-          {t("email")}
-        </a>
         {/* 외부 사이트라 새 탭으로 염. rel은 새 탭 보안을 위한 표준 설정 */}
         <a
           href={site.kakaoChat}
@@ -27,14 +24,6 @@ export function Footer() {
           rel="noopener noreferrer"
         >
           {t("kakao")}
-        </a>
-        <a
-          href={site.github}
-          className={styles.link}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t("github")}
         </a>
       </nav>
 
