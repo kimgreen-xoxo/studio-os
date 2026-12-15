@@ -92,6 +92,7 @@
   },
   "footer": {
     "email": "Email",
+    "kakao": "KakaoTalk",
     "github": "GitHub",
     "copyright": "© {year} STUDIO_OS"
   },
@@ -141,7 +142,8 @@
       "label": "Contact",
       "headline": "Tell us about your project",
       "sub": "An idea is enough to start. Just send us an email.",
-      "emailLabel": "Send an email"
+      "emailLabel": "Send an email",
+      "kakaoLabel": "Chat on KakaoTalk"
     }
   }
 }

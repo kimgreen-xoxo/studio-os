@@ -22,11 +22,19 @@
 }
 
 .primary,
-.secondary {
+.secondary,
+.kakao {
   border-radius: 999px;
   padding: 16px 38px;
   font-size: 16px;
   font-weight: 600;
+}
+
+/* 카카오톡 — 흰 배경에 검정 테두리 */
+.kakao {
+  background: var(--bg);
+  border: 1px solid var(--text);
+  color: var(--text);
 }
 
 .primary {
@@ -40,7 +48,8 @@
 }
 
 .primary:hover,
-.secondary:hover {
+.secondary:hover,
+.kakao:hover {
   opacity: 0.8;
 }
 

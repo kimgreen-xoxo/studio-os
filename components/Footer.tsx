@@ -21,6 +21,14 @@ export function Footer() {
         </a>
         {/* 외부 사이트라 새 탭으로 염. rel은 새 탭 보안을 위한 표준 설정 */}
         <a
+          href={site.kakaoChat}
+          className={styles.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("kakao")}
+        </a>
+        <a
           href={site.github}
           className={styles.link}
           target="_blank"

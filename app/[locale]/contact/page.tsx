@@ -29,6 +29,15 @@ export default async function ContactPage({
           <a href={`mailto:${site.email}`} className={styles.primary}>
             {t("emailLabel")}
           </a>
+          {/* 카카오톡 채팅방으로 바로 연결 */}
+          <a
+            href={site.kakaoChat}
+            className={styles.kakao}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("kakaoLabel")}
+          </a>
           <a
             href={site.github}
             className={styles.secondary}
