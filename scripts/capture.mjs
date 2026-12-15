@@ -145,10 +145,17 @@ async function main() {
   await mkdir(TMP_DIR, { recursive: true });
 
   const browser = await chromium.launchPersistentContext(PROFILE_DIR, {
+    // PC에 설치된 크롬을 그대로 씀. 노션 로그인이 자동화 브라우저를 막는 것을 피하기 위함
+    channel: "chrome",
     headless: false, // 로그인 화면을 직접 봐야 해서 창을 띄움
-    viewport: VIEWPORT,
-    deviceScaleFactor: 2, // 2배로 찍어 글자가 또렷하게 나오게 함
-    args: [`--window-size=${VIEWPORT.width},${VIEWPORT.height + 120}`],
+    // viewport: null = 화면 크기를 억지로 바꾸지 않고 실제 창 크기를 그대로 씀
+    viewport: null,
+    // 크롬이 "자동화 중" 이라고 알리는 기본 옵션을 뺌
+    ignoreDefaultArgs: ["--enable-automation"],
+    args: [
+      "--disable-blink-features=AutomationControlled",
+      `--window-size=${VIEWPORT.width},${VIEWPORT.height + 120}`,
+    ],
   });
 
   // 프레임 입히기 전용 (화면에 안 띄움)
@@ -167,12 +174,12 @@ async function main() {
 
       let ready = await isPageReady(page);
 
-      // 첫 항목에서 본문이 안 보이면 로그인이 필요한 상태로 보고 기다림
+      // 첫 항목에서 본문이 안 보이면 로그인이 필요한 상태로 보고 기다림.
+      // 이때는 창 크기를 바꾸거나 새로고침하지 않고 그대로 둠 (로그인 흐름이 끊기지 않게)
       if (!ready && !loginChecked) {
         await waitForEnter(
           "브라우저 창에서 노션에 로그인해 주세요. (로그인 정보는 다음 실행부터 자동으로 쓰입니다)",
         );
-        await page.goto(item.url, { waitUntil: "domcontentloaded" });
         ready = await isPageReady(page);
       }
       loginChecked = true;
