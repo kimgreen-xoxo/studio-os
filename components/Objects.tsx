@@ -167,3 +167,16 @@ export function ArrowUpRight({ className }: ObjectProps) {
     </svg>
   );
 }
+
+/**
+ * 도구 알약 앞에 붙는 작은 선 아이콘.
+ * 브랜드 로고 대신 모든 도구에 같은 모양을 써서 선 스타일을 통일함.
+ */
+export function ToolIcon({ className }: ObjectProps) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} {...svgProps}>
+      {/* 아이소메트릭 느낌의 작은 마름모 */}
+      <path d="M 8 3 L 14 8 L 8 13 L 2 8 Z" />
+    </svg>
+  );
+}

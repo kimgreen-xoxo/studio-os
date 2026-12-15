@@ -7,9 +7,14 @@
 
 import type { L10n, Service } from "./work";
 
+/** 카드 왼쪽에 들어가는 선 오브제 이름 */
+export type ObjectKey = "layers" | "blocks" | "circles" | "cube";
+
 /** 이런 일을 합니다 — 항목 하나 */
 export type ServiceItem = {
   title: L10n;
+  object?: ObjectKey; // 카드 왼쪽 그림
+  workSlug?: string; // ↗ 를 누르면 갈 작업 상세 (data/work.ts의 slug)
   desc?: L10n; // 두 줄 정도의 설명
   example?: L10n; // 실제 사례 한 줄
   tools?: L10n[]; // 알약 태그로 들어가는 도구
@@ -43,6 +48,8 @@ export const services: ServiceDetail[] = [
     does: [
       {
         title: { ko: "화면 설계 (UI/UX)", en: "Interface design (UI/UX)" },
+        object: "layers",
+        workSlug: "atlas-concept",
         desc: {
           ko: "웹 · 앱 · 대시보드에서 사용자가 무엇을 먼저 보고 어디를 눌러야 하는지부터 정리하고, 실제로 개발할 수 있는 화면까지 설계합니다. 상태별 화면(빈 화면, 오류, 로딩)도 함께 챙깁니다.",
           en: "We start by settling what a user sees first and where they tap, then design screens that can actually be built. The in-between states — empty, error, loading — are designed too.",
@@ -58,6 +65,8 @@ export const services: ServiceDetail[] = [
           ko: "상세페이지 · SNS 디자인",
           en: "Detail pages and social media design",
         },
+        object: "blocks",
+        workSlug: "shop-design-shorts",
         desc: {
           ko: "사이즈, 활용 예시, 사용법처럼 구매 전에 궁금한 내용을 먼저 보여주는 상세페이지를 만듭니다. 같은 사진을 카드뉴스와 SNS에 다시 쓸 수 있게 구성해 제작 시간을 줄입니다.",
           en: "We build detail pages that answer what buyers want to know first — dimensions, example uses, how to use it. The same photography is laid out so it can be reused for card news and social posts, which cuts production time.",
@@ -73,6 +82,8 @@ export const services: ServiceDetail[] = [
       },
       {
         title: { ko: "브랜드 규칙 정리", en: "Brand rules" },
+        object: "cube",
+        workSlug: "shop-design-shorts",
         desc: {
           ko: "색, 글꼴, 사진 분위기, 간격 규칙을 문서로 정리해 누가 만들어도 같은 브랜드로 보이게 합니다. 일반 상품과 시즌 상품처럼 상황별 규칙도 나눠 둡니다.",
           en: "Color, typography, the mood of the photography, and spacing are written down as rules, so the brand looks the same no matter who makes the next piece. Where it matters, the rules are split by situation — regular products versus seasonal ones, for example.",
@@ -181,6 +192,8 @@ export const services: ServiceDetail[] = [
     does: [
       {
         title: { ko: "웹 서비스 · 관리자 포털", en: "Web services and admin portals" },
+        object: "layers",
+        workSlug: "beauty-portal",
         desc: {
           ko: "엑셀이나 노션으로는 계산하기 어려운 매출 · 정산 · 현황을 한 화면에서 보는 전용 시스템을 만듭니다. 로그인과 권한도 나눠 필요한 사람만 볼 수 있게 합니다.",
           en: "We build a dedicated system that shows revenue, settlement, and current status on one screen — the numbers that are hard to work out in a spreadsheet or in Notion. Sign-in and access levels are separated so only the right people can see each part.",
@@ -196,6 +209,8 @@ export const services: ServiceDetail[] = [
       },
       {
         title: { ko: "노션 업무 시스템", en: "Notion business systems" },
+        object: "blocks",
+        workSlug: "gym-pt",
         desc: {
           ko: "회원 · 예약 · 수업 · 매출처럼 흩어진 정보를 노션 하나로 묶고, 반복 계산은 자동으로 되게 만듭니다. 이미 쓰고 있는 방식에 맞춰 설계해서 새로 배울 것이 적습니다.",
           en: "Scattered information — members, bookings, sessions, revenue — is brought into one Notion workspace, and the repetitive calculations run on their own. We design around the way your team already works, so there is little new to learn.",
@@ -211,6 +226,8 @@ export const services: ServiceDetail[] = [
       },
       {
         title: { ko: "반복 업무 자동화", en: "Automation for repetitive work" },
+        object: "circles",
+        workSlug: "academy-class",
         desc: {
           ko: "매번 손으로 하던 안내 발송, 콘텐츠 업로드, 데이터 옮기기를 자동으로 처리합니다. 잘못 보내면 안 되는 작업은 확인 후 실행되게 만듭니다.",
           en: "Sending notifications, uploading content, moving data — the work done by hand every time — runs automatically. Anything that must not go out by mistake is set to run only after a person confirms it.",
@@ -324,6 +341,8 @@ export const services: ServiceDetail[] = [
     does: [
       {
         title: { ko: "SNS 콘텐츠 정기 운영", en: "Running social content on a schedule" },
+        object: "circles",
+        workSlug: "shop-design-shorts",
         desc: {
           ko: "카드뉴스 · 릴스 · 쇼츠를 정해진 리듬으로 만들어 올립니다. 평소 콘텐츠와 시즌 콘텐츠를 나눠 계획하고, 예약 발행으로 빠짐없이 운영합니다.",
           en: "Card news, Reels, and Shorts are produced and posted to a set rhythm. Everyday content and seasonal content are planned separately, and scheduled publishing keeps the calendar from going quiet.",
@@ -340,6 +359,8 @@ export const services: ServiceDetail[] = [
       },
       {
         title: { ko: "숏폼 홍보영상 제작", en: "Short-form promo video production" },
+        object: "layers",
+        workSlug: "shortform-video",
         desc: {
           ko: "업종 키워드에 맞춰 30초 홍보영상을 같은 품질로 계속 만들 수 있는 포맷을 잡고 제작합니다. 자막과 나레이션, 마지막 업체 안내까지 완성본으로 드립니다.",
           en: "We set a format that turns an industry keyword into a 30-second promo video at consistent quality, and produce from it. You receive the finished cut — captions, narration, and the closing company details included.",
@@ -356,6 +377,8 @@ export const services: ServiceDetail[] = [
       },
       {
         title: { ko: "쇼핑몰 운영", en: "Online store operations" },
+        object: "blocks",
+        workSlug: "detail-page-automation",
         desc: {
           ko: "자사몰 · 네이버 · 쿠팡에 상품을 등록하고 상세페이지를 새 형식으로 바꿉니다. 진열 순서와 검색 설정까지 함께 정리합니다.",
           en: "We list products on your own store, Naver, and Coupang, and move the detail pages to the new format. Display order and search settings are sorted out along with them.",
@@ -372,6 +395,8 @@ export const services: ServiceDetail[] = [
       },
       {
         title: { ko: "경쟁사 · 트렌드 리서치", en: "Competitor and trend research" },
+        object: "cube",
+        workSlug: "ai-marketing-agent",
         desc: {
           ko: "경쟁몰과 SNS를 매주 조사해 다음 콘텐츠와 상품 기획에 쓸 수 있는 보고서로 정리합니다. 읽기 쉽게 풀어 써서 팀 전체가 바로 볼 수 있습니다.",
           en: "Competing stores and social media are reviewed every week and written up as a report you can plan the next content and products from. It is written in plain language, so the whole team can read it as is.",

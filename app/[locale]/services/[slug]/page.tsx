@@ -5,9 +5,12 @@ import { Page } from "@/components/Page";
 import { Contact } from "@/components/home/Contact";
 import { WorkCard } from "@/components/WorkCard";
 import {
+  ArrowUpRight,
   BlocksObject,
   CirclesObject,
+  CubeObject,
   LayersObject,
+  ToolIcon,
 } from "@/components/Objects";
 import { routing } from "@/i18n/routing";
 import { services } from "@/data/services";
@@ -19,6 +22,14 @@ const OBJECTS = {
   design: LayersObject,
   development: BlocksObject,
   marketing: CirclesObject,
+};
+
+// "이런 일을 합니다" 카드 왼쪽에 들어가는 그림 (data/services.ts의 object 값)
+const ITEM_OBJECTS = {
+  layers: LayersObject,
+  blocks: BlocksObject,
+  circles: CirclesObject,
+  cube: CubeObject,
 };
 
 // 미리 만들어둘 주소 목록 → /ko/services/design 같은 페이지가 정적으로 생성됨
@@ -81,33 +92,64 @@ export default async function ServiceDetail({
       <section>
         <h2 className={styles.sectionLabel}>{t("does")}</h2>
         <ul className={styles.doesList}>
-          {service.does.map((item) => (
-            <li key={item.title.en} className={styles.doesItem}>
-              <h3 className={styles.doesTitle}>{item.title[lang]}</h3>
+          {service.does.map((item, index) => {
+            // 그림이 지정돼 있으면 그걸 쓰고, 없으면 그림 칸을 비움
+            const ItemObject = item.object ? ITEM_OBJECTS[item.object] : null;
 
-              {/* 설명 · 사례 · 도구는 채워진 것만 보여줌 */}
-              {item.desc ? (
-                <p className={styles.doesDesc}>{item.desc[lang]}</p>
-              ) : null}
+            return (
+              <li key={item.title.en} className={styles.doesCard}>
+                {/* 왼쪽 — 선 오브제 */}
+                {ItemObject ? (
+                  <div className={styles.doesObjectBox}>
+                    <ItemObject className={styles.doesObject} />
+                  </div>
+                ) : null}
 
-              {item.example ? (
-                <p className={styles.example}>
-                  <span className={styles.exampleLabel}>{t("example")}</span>
-                  {item.example[lang]}
-                </p>
-              ) : null}
+                {/* 가운데 — 번호 · 제목 · 설명 · 사례 */}
+                <div className={styles.doesBody}>
+                  <span className={styles.doesNo}>
+                    ({String(index + 1).padStart(2, "0")})
+                  </span>
+                  <h3 className={styles.doesTitle}>{item.title[lang]}</h3>
 
-              {item.tools && item.tools.length > 0 ? (
-                <ul className={styles.tools}>
-                  {item.tools.map((tool) => (
-                    <li key={tool.en} className={styles.tool}>
-                      {tool[lang]}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </li>
-          ))}
+                  {/* 설명 · 사례 · 도구는 채워진 것만 보여줌 */}
+                  {item.desc ? (
+                    <p className={styles.doesDesc}>{item.desc[lang]}</p>
+                  ) : null}
+
+                  {item.example ? (
+                    <p className={styles.example}>
+                      <span className={styles.exampleLabel}>{t("example")}</span>
+                      <span>{item.example[lang]}</span>
+                    </p>
+                  ) : null}
+                </div>
+
+                {/* 오른쪽 — 도구 */}
+                {item.tools && item.tools.length > 0 ? (
+                  <ul className={styles.tools}>
+                    {item.tools.map((tool) => (
+                      <li key={tool.en} className={styles.tool}>
+                        <ToolIcon className={styles.toolIcon} />
+                        {tool[lang]}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {/* 사례에 해당하는 작업이 있으면 ↗ 로 연결 */}
+                {item.workSlug ? (
+                  <Link
+                    href={`/${locale}/work/${item.workSlug}`}
+                    className={styles.doesLink}
+                    aria-label={item.title[lang]}
+                  >
+                    <ArrowUpRight className={styles.doesArrow} />
+                  </Link>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       </section>
 

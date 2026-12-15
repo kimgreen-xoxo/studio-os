@@ -67,62 +67,132 @@
   margin-bottom: 20px;
 }
 
-/* 이런 일을 합니다 — 한 줄씩 쌓이는 큰 글씨 목록 */
+/* 이런 일을 합니다 — 항목마다 둥근 회색 카드 한 장 */
 .doesList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
-.doesItem {
-  padding: 26px 4px 28px;
-  border-bottom: 1px solid var(--line);
+/* 카드 안을 세 칸으로: 그림 20% | 내용 55% | 도구 25% */
+.doesCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20% 55% 25%;
+  align-items: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+}
+
+/* 칸 사이 얇은 세로선 */
+.doesBody,
+.tools {
+  border-left: 1px solid var(--line);
+  padding-left: 36px;
+}
+
+.doesObjectBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 28px;
+}
+
+.doesObject {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+}
+
+/* 가운데 — 번호 · 제목 · 설명 · 사례 */
+.doesNo {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-sub);
 }
 
 .doesTitle {
-  font-size: clamp(18px, 2.2vw, 24px);
+  margin-top: 10px;
+  font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .doesDesc {
-  margin-top: 10px;
-  max-width: 820px;
+  margin-top: 14px;
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.8;
   color: var(--text-sub);
 }
 
-/* 사례 한 줄 — 앞에 고정폭 라벨을 붙임 */
+/* 사례 — 테두리 알약 라벨 + 문장 */
 .example {
-  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
   font-size: 14px;
-  color: var(--text);
+  line-height: 1.6;
 }
 
 .exampleLabel {
-  display: inline-block;
-  margin-right: 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-sub);
 }
 
+/* 오른쪽 — 도구 알약 세로 정렬 */
 .tools {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 0;
-  padding: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
   list-style: none;
 }
 
 .tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 12px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.toolIcon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* 카드 오른쪽 위 ↗ — 사례 작업으로 이동 */
+.doesLink {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  display: inline-flex;
+  padding: 6px;
+}
+
+.doesLink:hover {
+  opacity: 0.55;
+}
+
+.doesArrow {
+  width: 20px;
+  height: 20px;
 }
 
 /* 이런 분께 맞아요 — 회색 카드 3개 */
@@ -156,11 +226,11 @@
 .step {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   background: var(--card);
   border-radius: var(--radius);
-  padding: 24px;
-  min-height: 150px;
+  padding: 30px 26px 32px;
+  min-height: 210px;
 }
 
 .stepNo {
@@ -176,8 +246,9 @@
 }
 
 .stepDesc {
+  margin-top: 2px;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.75;
   color: var(--text-sub);
 }
 
@@ -280,7 +351,36 @@
   color: var(--text-sub);
 }
 
+/* 태블릿 아래로는 세 칸을 위아래로 쌓고, 칸 사이 선도 가로선으로 바꿈 */
 @media (max-width: 1100px) {
+  .doesCard {
+    grid-template-columns: 1fr;
+    padding: 32px 28px 34px;
+  }
+
+  .doesObjectBox {
+    justify-content: flex-start;
+    padding: 0 0 20px;
+  }
+
+  .doesObject {
+    max-width: 120px;
+  }
+
+  .doesBody,
+  .tools {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
   .stepGrid {
     grid-template-columns: repeat(2, 1fr);
   }
