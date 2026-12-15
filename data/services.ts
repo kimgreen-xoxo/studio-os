@@ -38,40 +38,140 @@ export type ServiceDetail = {
 
 export const services: ServiceDetail[] = [
   // ───────────────────────── Design ─────────────────────────
-  // 설명 · 사례 · 도구 · 이런 분께 맞아요 · 자주 묻는 질문은 내용을 받는 대로 채움
   {
     slug: "design",
     does: [
       {
-        title: {
-          ko: "웹 · 앱 · 대시보드 화면 설계 (UI/UX)",
-          en: "UI/UX design for web, mobile, and dashboards",
+        title: { ko: "화면 설계 (UI/UX)", en: "Interface design (UI/UX)" },
+        desc: {
+          ko: "웹 · 앱 · 대시보드에서 사용자가 무엇을 먼저 보고 어디를 눌러야 하는지부터 정리하고, 실제로 개발할 수 있는 화면까지 설계합니다. 상태별 화면(빈 화면, 오류, 로딩)도 함께 챙깁니다.",
+          en: "We start by settling what a user sees first and where they tap, then design screens that can actually be built. The in-between states — empty, error, loading — are designed too.",
         },
+        example: {
+          ko: "SaaS 운영 대시보드 콘셉트, 관리자 포털 화면",
+          en: "A SaaS operations dashboard concept, and admin portal screens",
+        },
+        tools: [{ ko: "Figma", en: "Figma" }],
       },
       {
         title: {
-          ko: "쇼핑몰 상세페이지 · SNS 디자인",
-          en: "Product detail pages and social media design",
+          ko: "상세페이지 · SNS 디자인",
+          en: "Detail pages and social media design",
         },
+        desc: {
+          ko: "사이즈, 활용 예시, 사용법처럼 구매 전에 궁금한 내용을 먼저 보여주는 상세페이지를 만듭니다. 같은 사진을 카드뉴스와 SNS에 다시 쓸 수 있게 구성해 제작 시간을 줄입니다.",
+          en: "We build detail pages that answer what buyers want to know first — dimensions, example uses, how to use it. The same photography is laid out so it can be reused for card news and social posts, which cuts production time.",
+        },
+        example: {
+          ko: "액세서리 쇼핑몰 상세페이지 · 카드뉴스",
+          en: "Detail pages and card news for a jewelry supplies store",
+        },
+        tools: [
+          { ko: "Figma", en: "Figma" },
+          { ko: "AI 이미지 생성", en: "AI image generation" },
+        ],
       },
       {
-        title: {
-          ko: "브랜드 색 · 글꼴 규칙 정리",
-          en: "Brand color and typography rules",
+        title: { ko: "브랜드 규칙 정리", en: "Brand rules" },
+        desc: {
+          ko: "색, 글꼴, 사진 분위기, 간격 규칙을 문서로 정리해 누가 만들어도 같은 브랜드로 보이게 합니다. 일반 상품과 시즌 상품처럼 상황별 규칙도 나눠 둡니다.",
+          en: "Color, typography, the mood of the photography, and spacing are written down as rules, so the brand looks the same no matter who makes the next piece. Where it matters, the rules are split by situation — regular products versus seasonal ones, for example.",
         },
+        example: {
+          ko: "쇼핑몰 일반 · 시즌 상품 색 체계",
+          en: "A color system for a store's regular and seasonal products",
+        },
+        tools: [
+          { ko: "Figma", en: "Figma" },
+          { ko: "디자인 가이드 문서", en: "Design guide document" },
+        ],
+      },
+    ],
+    fits: [
+      {
+        ko: "상세페이지가 오래돼 상품 장점이 잘 안 보이는 분",
+        en: "Your detail pages are dated and no longer show what makes the product good.",
+      },
+      {
+        ko: "개발 전에 화면부터 정리하고 싶은 분",
+        en: "You want the screens settled before development starts.",
+      },
+      {
+        ko: "만들 때마다 디자인이 달라져 브랜드가 흐려진 분",
+        en: "Every new piece looks different, and the brand has blurred as a result.",
       },
     ],
     steps: [
-      { title: { ko: "요구 정리", en: "Requirements" } },
-      { title: { ko: "레퍼런스 · 방향", en: "References and direction" } },
-      { title: { ko: "시안", en: "First drafts" } },
-      { title: { ko: "수정", en: "Revisions" } },
-      { title: { ko: "최종 전달", en: "Final handover" } },
+      {
+        title: { ko: "요구 정리", en: "Requirements" },
+        desc: {
+          ko: "누구에게 무엇을 보여줘야 하는지, 꼭 들어가야 할 내용을 정리합니다",
+          en: "We settle who this is for, what they need to see, and what has to be included",
+        },
+      },
+      {
+        title: { ko: "레퍼런스 · 방향", en: "References and direction" },
+        desc: {
+          ko: "참고 사례를 함께 보며 분위기와 방향을 먼저 맞춥니다",
+          en: "We look at references together and agree on the mood and direction first",
+        },
+      },
+      {
+        title: { ko: "시안", en: "First drafts" },
+        desc: {
+          ko: "정한 방향으로 실제 내용이 들어간 시안을 만듭니다",
+          en: "We produce drafts in that direction, filled with your real content",
+        },
+      },
+      {
+        title: { ko: "수정", en: "Revisions" },
+        desc: {
+          ko: "피드백을 반영해 다듬고, 다음 작업에도 쓸 규칙으로 정리합니다",
+          en: "We work through your feedback and turn what we settled into rules for next time",
+        },
+      },
+      {
+        title: { ko: "최종 전달", en: "Final handover" },
+        desc: {
+          ko: "바로 쓸 수 있는 파일과 직접 고칠 수 있는 원본을 함께 드립니다",
+          en: "You get files ready to use, plus the editable originals",
+        },
+      },
     ],
     deliverables: [
       { ko: "피그마 디자인 파일", en: "Figma design files" },
       { ko: "상세페이지 이미지", en: "Detail page images" },
       { ko: "디자인 규칙 문서", en: "A written set of design rules" },
+    ],
+    faq: [
+      {
+        q: { ko: "수정은 몇 번까지 되나요?", en: "How many rounds of revisions are included?" },
+        a: {
+          ko: "시안 전에 방향을 먼저 맞춰서 수정 횟수를 줄입니다. 수정 범위는 시작 전에 함께 정합니다.",
+          en: "Agreeing on direction before the first draft keeps the number of rounds down. We set the scope of revisions together before we start.",
+        },
+      },
+      {
+        q: { ko: "원본 파일도 받을 수 있나요?", en: "Do we get the source files?" },
+        a: {
+          ko: "네. 피그마 원본을 드려서 글자나 사진을 직접 바꿀 수 있습니다.",
+          en: "Yes. You get the Figma originals, so you can change the text or photos yourself.",
+        },
+      },
+      {
+        q: { ko: "상품 사진이 없어도 되나요?", en: "What if we have no product photography?" },
+        a: {
+          ko: "촬영이 어려운 경우 AI로 연출 사진을 만들 수 있습니다. 상품 모양과 색은 실물과 같게 맞추고, 사용 여부는 미리 알려드립니다.",
+          en: "If a shoot is not practical, we can generate styled shots with AI. The product's shape and color are kept true to the real item, and we tell you in advance when AI imagery is used.",
+        },
+      },
+      {
+        q: { ko: "디자인만 따로 맡길 수 있나요?", en: "Can we hire you for design only?" },
+        a: {
+          ko: "네. 개발 · 마케팅 없이 디자인만 맡기셔도 됩니다.",
+          en: "Yes. Design on its own is fine — development and marketing are not required.",
+        },
+      },
     ],
   },
 
