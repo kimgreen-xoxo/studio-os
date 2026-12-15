@@ -30,7 +30,7 @@ export const team: Member[] = [
   {
     id: "green",
     name: { ko: "김그린", en: "Green Kim" },
-    nameSub: { ko: "kimgreen", en: "kimgreen" },
+    nameSub: { ko: "GREEN KIM", en: "GREEN KIM" },
     role: { ko: "PRODUCT MANAGER", en: "PRODUCT MANAGER" },
     tags: [{ ko: "PM", en: "PM" }],
     intro: {
