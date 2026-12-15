@@ -340,15 +340,33 @@ export const work: Work[] = [
     slug: "consulting-site",
     featured: false,
     title: { ko: "컨설팅 홈페이지", en: "Consulting website" },
-    industry: { ko: "컨설팅", en: "Consulting" },
-    summary: TODO,
-    period: TODO,
+    industry: {
+      ko: "부동산 청약 · 자금 상담",
+      en: "Property subscription and financing consulting",
+    },
+    summary: {
+      ko: "부동산 청약 · 자금 상담 업체의 상담 문의를 받기 위한 홈페이지",
+      en: "A website built to bring in consultation enquiries for a property subscription and financing consultancy.",
+    },
+    period: { ko: "2026.01 – 유지보수 중", en: "2026.01 – Under maintenance" },
     services: ["design", "development"],
-    tags: [],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
+    tags: [{ ko: "아임웹", en: "Imweb" }],
+    problem: {
+      ko: "상담 업체를 소개하고 상담 문의를 받을 공식 홈페이지가 없었습니다.",
+      en: "The consultancy had no official website to introduce itself or to receive consultation enquiries.",
+    },
+    plan: {
+      ko: "방문자가 업체 소개를 읽고 바로 상담을 신청할 수 있도록, 문의로 이어지는 흐름을 중심으로 페이지를 구성했습니다. 휴대폰으로 보는 방문자가 많은 점을 고려해 모바일 화면을 우선으로 설계했습니다.",
+      en: "The pages are arranged around one path: a visitor reads the introduction and applies for a consultation right away. Since most visitors arrive on a phone, the mobile layout was designed first.",
+    },
+    build: {
+      ko: "아임웹으로 사이트를 제작하고 상담 문의 폼을 연결했습니다. 검색 노출을 위한 기본 설정과 홍보 영상도 함께 넣었습니다.",
+      en: "We built the site on Imweb and connected the consultation enquiry form, along with basic search-visibility settings and a promotional video.",
+    },
+    result: {
+      ko: "사이트를 오픈해 현재 운영 중이며, 유지보수를 맡고 있습니다.",
+      en: "The site launched and is live today, and we handle its ongoing maintenance.",
+    },
   },
   {
     slug: "shop-design-shorts",
