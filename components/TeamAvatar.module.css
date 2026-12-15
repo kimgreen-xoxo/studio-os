@@ -1,0 +1,7 @@
+.photo,
+.avatar {
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--bg-sub);
+  flex-shrink: 0;
+}

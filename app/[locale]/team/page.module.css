@@ -1,3 +1,170 @@
+/* 데스크톱 2열, 3번째 카드는 다음 줄로 자연스럽게 넘어감 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px 32px 34px;
+}
+
+/* 위쪽 — 사진 + 글, 오른쪽 위에 태그 */
+.top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding-right: 90px;
+}
+
+.topText {
+  min-width: 0;
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-sub);
+}
+
+.name {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-sub);
+}
+
+.tags {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* 가운데 — 프로필과 한 줄 페르소나를 세로선으로 나눔 */
+.middle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.profileRow {
+  display: flex;
+  gap: 12px;
+}
+
+.profileKey {
+  flex-shrink: 0;
+  width: 64px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+.profileValue {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.quote {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+/* 주요 이력 · 보유 스킬 공통 */
+.block {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.blockLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
+}
+
+.history {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 점 대신 선 하나로 항목을 구분 */
+.historyItem {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.historyItem::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--line);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+}
+
 .empty {
   background: var(--card);
   border-radius: var(--radius);
@@ -5,4 +172,35 @@
   font-size: 16px;
   color: var(--text-sub);
   text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 28px 24px 30px;
+  }
+
+  .top {
+    flex-direction: column;
+    padding-right: 0;
+  }
+
+  .tags {
+    position: static;
+  }
+
+  .middle {
+    grid-template-columns: 1fr;
+  }
+
+  .quote {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }

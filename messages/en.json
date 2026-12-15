@@ -136,7 +136,12 @@
     "team": {
       "headline": "One team, start to finish",
       "sub": "Design, development, and marketing are not handed off between teams.",
-      "empty": "Team profiles are on the way. Take a look at our work in the meantime."
+      "empty": "Team profiles are on the way. Take a look at our work in the meantime.",
+      "career": "Experience",
+      "position": "Position",
+      "focus": "Focus",
+      "history": "Background",
+      "skills": "Skills"
     },
     "contact": {
       "label": "Contact",
