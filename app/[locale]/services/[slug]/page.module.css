@@ -1,0 +1,179 @@
+/* 상단 — 왼쪽에 제목·설명·태그, 오른쪽에 선 오브제 */
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 76px;
+}
+
+.introText {
+  max-width: 620px;
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.title {
+  margin-top: 20px;
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.desc {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 13px;
+}
+
+.object {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* 섹션 제목은 고정폭 글꼴 */
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-sub);
+  margin-bottom: 20px;
+}
+
+/* 이런 일을 합니다 — 한 줄씩 쌓이는 큰 글씨 목록 */
+.doesList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.doesItem {
+  padding: 22px 4px;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 이렇게 진행합니다 — 5단계 카드 (Process와 같은 너비 규칙) */
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  min-height: 150px;
+}
+
+.stepNo {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.stepTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 받으시는 것 — 알약 카드 3개 */
+.deliverables {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deliverable {
+  background: var(--bg-sub);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 관련 작업 */
+.workGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .stepGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .object {
+    width: 150px;
+    align-self: center;
+  }
+
+  .deliverables {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .stepGrid,
+  .workGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    min-height: 0;
+  }
+}

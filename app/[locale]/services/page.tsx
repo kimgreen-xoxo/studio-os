@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Page } from "@/components/Page";
 import { PageIntro } from "@/components/PageIntro";
@@ -35,7 +36,11 @@ export default async function Services({
 
       <section className={styles.grid}>
         {ITEMS.map(({ key, Object }) => (
-          <article key={key} className={styles.card}>
+          <Link
+            key={key}
+            href={`/${locale}/services/${key}`}
+            className={styles.card}
+          >
             <div className={styles.objectBox}>
               <Object className={styles.object} />
             </div>
@@ -50,7 +55,7 @@ export default async function Services({
                 </li>
               ))}
             </ul>
-          </article>
+          </Link>
         ))}
       </section>
 

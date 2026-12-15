@@ -1,5 +1,5 @@
 // 홈 히어로 벤토 그리드.
-// 위: 회색 카드 3개(Design / Development / Marketing) — 누르면 해당 분야 작업 목록으로 이동
+// 위: 회색 카드 3개(Design / Development / Marketing) — 누르면 서비스 상세 페이지로 이동
 // 아래: 검정 큰 카드(히어로 문구 + 열린 큐브) + 작은 회색 숫자 카드
 
 import Link from "next/link";
@@ -35,7 +35,7 @@ export function Hero() {
         return (
           <Link
             key={key}
-            href={`/${locale}/work?service=${key}`}
+            href={`/${locale}/services/${key}`}
             className={styles.card}
           >
             <div className={styles.head}>

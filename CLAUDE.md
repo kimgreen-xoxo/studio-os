@@ -27,6 +27,7 @@
 | `/work` | 작업 목록 |
 | `/work/[slug]` | 작업 상세 (문제 → 설계 → 개발 → 결과) |
 | `/services` | 서비스 소개 |
+| `/services/[slug]` | 서비스 상세 (design · development · marketing) |
 | `/team` | 팀 소개 |
 | `/contact` | 문의 |
 

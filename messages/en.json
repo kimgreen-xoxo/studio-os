@@ -122,6 +122,13 @@
         "desc": "After launch we keep running, improving, and marketing it with you."
       }
     },
+    "serviceDetail": {
+      "does": "What we do",
+      "steps": "How it goes",
+      "deliverables": "What you get",
+      "related": "Related work",
+      "back": "All services"
+    },
     "team": {
       "headline": "One team, start to finish",
       "sub": "Design, development, and marketing are not handed off between teams.",
