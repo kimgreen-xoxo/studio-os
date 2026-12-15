@@ -77,7 +77,7 @@ export const team: Member[] = [
   {
     id: "riley",
     name: { ko: "Riley", en: "Riley" },
-    nameSub: { ko: "라일리", en: "라일리" },
+    nameSub: { ko: "SEOYUN HAN", en: "SEOYUN HAN" },
     role: { ko: "PRODUCT DESIGNER", en: "PRODUCT DESIGNER" },
     tags: [{ ko: "Designer", en: "Designer" }],
     intro: {
@@ -127,7 +127,7 @@ export const team: Member[] = [
   {
     id: "kai",
     name: { ko: "Kai", en: "Kai" },
-    nameSub: { ko: "카이", en: "카이" },
+    nameSub: { ko: "DOHYUN LEE", en: "DOHYUN LEE" },
     role: { ko: "PRODUCT DEVELOPER", en: "PRODUCT DEVELOPER" },
     tags: [{ ko: "Developer", en: "Developer" }],
     intro: {
