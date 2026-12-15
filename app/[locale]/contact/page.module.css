@@ -1,37 +1,91 @@
-/* 검정 카드 안에 카카오톡 버튼 하나만 둠 */
+/* 검정 카드를 세 칸으로: 글 / 오브제 / 버튼 */
 .card {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1.45fr 0.7fr 0.95fr;
+  align-items: center;
+  gap: 32px;
   background: var(--text);
   color: var(--bg);
   border-radius: var(--radius);
-  padding: 64px 48px;
+  padding: 56px 48px;
 }
 
-/* 카카오톡 — 흰 배경에 검정 테두리 알약 */
+.cardHeadline {
+  font-size: clamp(24px, 2.9vw, 38px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  /* 번역 문구의 줄바꿈을 그대로 살림 */
+  white-space: pre-line;
+}
+
+.cardSub {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #c9c9c9;
+  white-space: pre-line;
+}
+
+.objectBox {
+  display: flex;
+  justify-content: center;
+}
+
+.object {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+}
+
+/* 오른쪽 칸 앞의 얇은 세로 구분선 */
+.action {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  align-items: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding-left: 32px;
+}
+
 .kakao {
   display: inline-flex;
   align-items: center;
+  gap: 14px;
   background: var(--bg);
-  border: 1px solid var(--text);
   border-radius: 999px;
-  padding: 18px 42px;
-  font-size: 17px;
-  font-weight: 600;
+  padding: 18px 32px;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .kakao:hover {
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
-@media (max-width: 680px) {
+.kakaoArrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* 태블릿·모바일 — 제목 → 오브제 → 버튼 순으로 세로 정렬, 구분선 숨김 */
+@media (max-width: 900px) {
   .card {
-    padding: 40px 24px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 28px;
   }
 
-  .kakao {
-    padding: 16px 32px;
-    font-size: 16px;
+  .object {
+    max-width: 160px;
+  }
+
+  .action {
+    justify-content: flex-start;
+    border-left: 0;
+    padding-left: 0;
   }
 }

@@ -144,7 +144,9 @@
     "contact": {
       "label": "Contact",
       "headline": "Tell us about your project",
-      "sub": "An idea is enough to start. Just send us an email.",
+      "sub": "Even if it's just an idea, feel free to reach out.",
+      "cardHeadline": "Have a new idea?\nLet's make it real together.",
+      "cardSub": "From planning to design, development, and operation,\nSTUDIO_OS is with you.",
       "kakaoLabel": "Chat on KakaoTalk"
     }
   }
