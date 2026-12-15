@@ -159,8 +159,14 @@ export const work: Work[] = [
       ko: "업무 흐름을 12개 데이터베이스로 나누고, 역할별 화면과 대시보드, 템플릿을 설계했습니다. 반복 업무는 노션 자동화와 Make 자동화로 나눠 설계했습니다. 구조 → 화면 · 계산 → 자동화 → 시범 운영의 4단계, 8주 일정으로 진행했습니다.",
       en: "We split the workflow across twelve databases and designed role-specific views, dashboards, and templates. Repetitive work was divided between Notion's own automations and Make. The engagement runs in four stages over eight weeks: structure, then views and calculations, then automation, then a pilot run.",
     },
-    build: TODO,
-    result: TODO,
+    build: {
+      ko: "12개 데이터베이스와 역할별 화면 · 대시보드 · 템플릿을 구축했습니다. 노션 자동화와 Make 자동화로 반복 업무가 자동 처리되도록 연결했습니다.",
+      en: "We built the twelve databases along with the role-specific views, dashboards, and templates, and connected Notion's own automations and Make so that repetitive work is handled automatically.",
+    },
+    result: {
+      ko: "시범 운영까지 진행했고, 전체 기능이 문제없이 작동하는 것을 확인했습니다.",
+      en: "The pilot run is complete, and every part of the system was confirmed to work as intended.",
+    },
   },
   {
     slug: "atlas-concept",
