@@ -236,14 +236,33 @@ export const work: Work[] = [
     featured: false,
     title: { ko: "1인 센터 CRM", en: "CRM for a solo-run studio" },
     industry: { ko: "1인 센터", en: "Solo-run studio" },
-    summary: TODO,
-    period: TODO,
+    summary: {
+      ko: "1인 운영 재활 · 움직임 센터의 회원 · 평가 · 방문 · 회차권 · 운동처방을 하나의 흐름으로 묶은 노션 CRM과 전자차트",
+      en: "A Notion CRM and electronic chart that puts members, assessments, visits, session passes, and exercise prescriptions into one flow for a solo-run rehab and movement studio.",
+    },
+    period: { ko: "2026.07 – 2026.08", en: "2026.07 – 2026.08" },
     services: ["development"],
-    tags: [],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
+    tags: [
+      { ko: "Notion", en: "Notion" },
+      { ko: "Notion Forms", en: "Notion Forms" },
+      { ko: "n8n", en: "n8n" },
+    ],
+    problem: {
+      ko: "원장 혼자 상담 · 평가 · 관리 · 기록을 모두 맡다 보니 현장에서 기록할 시간이 부족했습니다. 회원 정보와 평가 기록, 방문 횟수, 회차권 잔여 횟수가 따로 있어 한 회원의 변화를 한눈에 보기 어려웠습니다.",
+      en: "A single practitioner handled consultation, assessment, management, and record-keeping, leaving little time to write anything down during a session. Member details, assessment records, visit counts, and remaining sessions all lived apart, so it was hard to see how one member was changing over time.",
+    },
+    plan: {
+      ko: "회원관리 → 평가 → 방문기록 → 회차권 → 통계를 하나의 흐름으로 설계했습니다. 재방문 기록은 신규 평가를 반복하지 않고 변화 중심으로 2~3분 안에 끝나도록 템플릿을 나눴습니다. 평가 기록은 하나의 데이터베이스에 모아 초기값과 현재값을 바로 비교할 수 있게 했습니다. 회차 차감은 이중 차감 오류를 막기 위해 확인 후 차감하는 반자동 방식으로 설계했습니다. PC와 iPad에서 모두 쓰기 쉽도록 클릭 수를 줄인 흑백 계열 화면으로 구성했습니다.",
+      en: "We designed one flow: member records, then assessment, then visit log, then session pass, then statistics. Return visits use a separate template so the practitioner records what changed in two or three minutes instead of repeating a full assessment. All assessments sit in a single database, so the first reading and the current one can be compared directly. Deducting a session is semi-automatic — it is confirmed first, which prevents double deductions. The screens are low-click and monochrome so they work equally well on a PC and an iPad.",
+    },
+    build: {
+      ko: "회원 · 방문기록 · 평가 · 회차권 · 운동 라이브러리 · 운동처방 데이터베이스와 관계형 연결, 자동 계산을 구축했습니다. 신규 · 재방문 · 재평가 템플릿과 부위별 평가 템플릿 12종을 제작했습니다. 노션 폼으로 받은 초진 문진이 회원 정보에 자동으로 연결되게 하고, n8n으로 반복 업무를 자동화했습니다. 회원에게는 내부 기록이 보이지 않는 운동처방 전용 공유 페이지를 만들었습니다.",
+      en: "We built databases for members, visit logs, assessments, session passes, an exercise library, and exercise prescriptions, with relations and automatic calculations between them. We produced templates for first visits, return visits, and re-assessments, plus twelve body-region assessment templates. Intake forms submitted through Notion Forms link themselves to the member record, and n8n automates the repetitive steps. Members get a share page that shows only their exercise prescription, never the internal records.",
+    },
+    result: {
+      ko: "프로젝트를 완료해 납품했습니다.",
+      en: "The project was completed and delivered.",
+    },
   },
   {
     slug: "detail-page-automation",
