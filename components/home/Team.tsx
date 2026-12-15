@@ -44,7 +44,12 @@ export function Team() {
               size={86}
             />
 
-            <h3 className={styles.name}>{member.name[lang]}</h3>
+            <h3 className={styles.name}>
+              {member.name[lang]}
+              {member.nameSub ? (
+                <span className={styles.nameSub}>{member.nameSub[lang]}</span>
+              ) : null}
+            </h3>
             <p className={styles.role}>{member.role[lang]}</p>
 
             <ul className={styles.tags}>

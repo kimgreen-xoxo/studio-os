@@ -37,7 +37,15 @@ export default async function TeamPage({
 
                 <div className={styles.topText}>
                   <p className={styles.role}>{member.role[lang]}</p>
-                  <h2 className={styles.name}>{member.name[lang]}</h2>
+                  <h2 className={styles.name}>
+                    {member.name[lang]}
+                    {/* 다른 표기가 있으면 이름 옆에 작게 */}
+                    {member.nameSub ? (
+                      <span className={styles.nameSub}>
+                        {member.nameSub[lang]}
+                      </span>
+                    ) : null}
+                  </h2>
                   <p className={styles.intro}>{member.intro[lang]}</p>
                 </div>
 

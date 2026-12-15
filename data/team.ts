@@ -7,6 +7,7 @@ import type { L10n } from "./work";
 export type Member = {
   id: string; // 중복되지 않는 식별자
   name: L10n; // 이름 (한글 / 영문 표기)
+  nameSub?: L10n; // 이름 옆에 작게 붙는 다른 표기 (영문 아이디, 한글 이름 등)
   role: L10n; // 카드 위쪽 역할 라벨. 예: PRODUCT MANAGER
   tags: L10n[]; // 알약 태그. 홈 팀 카드에도 같은 값을 씀
   intro: L10n; // 한 줄 소개
@@ -29,6 +30,7 @@ export const team: Member[] = [
   {
     id: "green",
     name: { ko: "김그린", en: "Green Kim" },
+    nameSub: { ko: "kimgreen", en: "kimgreen" },
     role: { ko: "PRODUCT MANAGER", en: "PRODUCT MANAGER" },
     tags: [{ ko: "PM", en: "PM" }],
     intro: {
@@ -75,6 +77,7 @@ export const team: Member[] = [
   {
     id: "riley",
     name: { ko: "Riley", en: "Riley" },
+    nameSub: { ko: "라일리", en: "라일리" },
     role: { ko: "PRODUCT DESIGNER", en: "PRODUCT DESIGNER" },
     tags: [{ ko: "Designer", en: "Designer" }],
     intro: {
@@ -124,6 +127,7 @@ export const team: Member[] = [
   {
     id: "kai",
     name: { ko: "Kai", en: "Kai" },
+    nameSub: { ko: "카이", en: "카이" },
     role: { ko: "PRODUCT DEVELOPER", en: "PRODUCT DEVELOPER" },
     tags: [{ ko: "Developer", en: "Developer" }],
     intro: {

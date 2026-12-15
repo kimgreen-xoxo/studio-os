@@ -39,6 +39,19 @@
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 이름 옆 보조 표기 */
+.nameSub {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-sub);
 }
 
 .intro {
