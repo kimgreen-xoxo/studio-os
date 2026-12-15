@@ -416,17 +416,33 @@ export const work: Work[] = [
       ko: "업종 키워드로 30초 홍보영상을 제작하는 표준 포맷. AI 영상 생성, 한국어 나레이션, 9:16 · 16:9 두 비율로 제작. 뷰티 · 부동산 상담 · 법률 업종 작업.",
       en: "A standard format that turns an industry keyword into a 30-second promo video. AI-generated footage, Korean narration, delivered in both 9:16 and 16:9. Produced for beauty, real estate consulting, and legal clients.",
     },
-    period: TODO,
+    period: { ko: "2026.10 – 운영 중", en: "2026.10 – Ongoing" },
     services: ["marketing"],
     tags: [
       { ko: "Shortform", en: "Shortform" },
       { ko: "Video", en: "Video" },
       { ko: "AI", en: "AI" },
+      { ko: "Higgsfield", en: "Higgsfield" },
+      { ko: "Kling", en: "Kling" },
+      { ko: "Inworld TTS", en: "Inworld TTS" },
+      { ko: "Vrew", en: "Vrew" },
     ],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
+    problem: {
+      ko: "업종 키워드에 맞는 홍보 영상을 꾸준히 올려야 했지만, 매번 기획부터 촬영 · 편집까지 새로 하기에는 시간과 비용이 많이 들었습니다.",
+      en: "Promo videos matching each industry keyword had to go out steadily, but starting over each time — planning, shooting, editing — cost too much time and money.",
+    },
+    plan: {
+      ko: "30초 6장면 표준 구성(후킹 → 문제 공감 → 상품 · 지역 소개 → 대상 고객 → 해결 · 상담 → 업체 정보)을 정해, 키워드만 바꾸면 같은 품질로 계속 만들 수 있게 했습니다. 키워드를 받으면 먼저 장면별 화면 · 자막 · 나레이션 표(스토리보드)를 확정한 뒤 제작에 들어갑니다. 자막은 이미지 안에 생성하지 않고 합성 단계에서 넣어 글자가 깨지지 않게 했습니다. 한국인 억양이 자연스러운 목소리를 비교해 골랐고, 금융 관련 영상에는 단정하는 표현을 쓰지 않는 규칙을 뒀습니다. 마지막 장면에는 연출 이미지라는 안내 문구를 넣습니다.",
+      en: "We fixed a standard 30-second, six-scene structure — hook, then the problem the viewer recognizes, then the product or area, then who it is for, then the solution and how to get a consultation, then the company's details — so changing only the keyword still produces the same quality. Once a keyword arrives, the storyboard table of visuals, captions, and narration per scene is settled before production starts. Captions are never generated inside the image; they are added at the compositing stage so the characters never break. We compared voices and chose one with a natural Korean accent, and for finance-related videos there is a rule against definitive claims. The final scene carries a notice that the imagery is a dramatization.",
+    },
+    build: {
+      ko: "AI로 장면별 이미지와 영상 클립을 만들고, 한국어 나레이션과 자막 · 업체 정보 카드를 합쳐 30초 완성본으로 제작합니다. 유튜브 쇼츠(9:16)와 일반 영상(16:9) 두 비율로 만들고, 업로드용 제목 · 설명 · 태그까지 함께 정리합니다.",
+      en: "We generate the per-scene images and video clips with AI, then combine Korean narration, captions, and a company-details card into a finished 30-second cut. Each video is delivered in two ratios — 9:16 for YouTube Shorts and 16:9 for standard video — along with the title, description, and tags ready for upload.",
+    },
+    result: {
+      ko: "화장품, 부동산 청약 상담, 법률 상담 업종의 홍보 영상을 같은 포맷으로 제작했습니다.",
+      en: "Promo videos for cosmetics, property subscription consulting, and legal consulting have all been produced from the same format.",
+    },
   },
   {
     slug: "realtime-whiteboard",
