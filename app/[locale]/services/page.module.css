@@ -62,3 +62,46 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 장기 운영 카드 — 세 모듈 아래에 가로로 길게 깔림 */
+.ongoing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 44px 40px;
+}
+
+.ongoingTitle {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ongoingDesc {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-sub);
+}
+
+.ongoingObject {
+  width: 140px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .ongoing {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+  }
+
+  .ongoingObject {
+    width: 110px;
+    align-self: center;
+  }
+}

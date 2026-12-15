@@ -13,7 +13,6 @@ const MENU = [
   { key: "work", path: "work" },
   { key: "services", path: "services" },
   { key: "team", path: "team" },
-  { key: "partners", path: "partners" },
 ] as const;
 
 export function Header() {

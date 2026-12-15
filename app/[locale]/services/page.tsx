@@ -6,6 +6,7 @@ import { Contact } from "@/components/home/Contact";
 import {
   BlocksObject,
   CirclesObject,
+  CubeObject,
   LayersObject,
 } from "@/components/Objects";
 import styles from "./page.module.css";
@@ -51,6 +52,15 @@ export default async function Services({
             </ul>
           </article>
         ))}
+      </section>
+
+      {/* 세 모듈 아래에 가로로 긴 카드 하나 — 오픈 뒤에도 이어지는 작업 */}
+      <section className={styles.ongoing}>
+        <div>
+          <h2 className={styles.ongoingTitle}>{t("ongoing.title")}</h2>
+          <p className={styles.ongoingDesc}>{t("ongoing.desc")}</p>
+        </div>
+        <CubeObject className={styles.ongoingObject} />
       </section>
 
       {/* 일하는 방식은 홈과 같은 내용이라 같은 컴포넌트를 재사용함 */}

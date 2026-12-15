@@ -3,7 +3,6 @@
     "work": "Work",
     "services": "Services",
     "team": "Team",
-    "partners": "Partners",
     "contact": "Contact"
   },
   "hero": {
@@ -85,7 +84,7 @@
     "headline": "Have an idea? Let's build it together.",
     "sub": "From idea to product, design, development, and marketing as one team.",
     "startProject": "Start a project",
-    "partnership": "Partnership"
+    "viewServices": "View services"
   },
   "footer": {
     "email": "Email",
@@ -112,31 +111,16 @@
         "design": "We set the brand tone and design screens your team can actually use. UI/UX, branding, detail pages.",
         "development": "We build web services, internal systems, and automation for repetitive work — from planning to day-to-day operation.",
         "marketing": "We make sure what we built gets used, through content, ads, and short-form video."
+      },
+      "ongoing": {
+        "title": "We stay on after launch",
+        "desc": "After launch we keep running, improving, and marketing it with you."
       }
     },
     "team": {
       "headline": "One team, start to finish",
       "sub": "Design, development, and marketing are not handed off between teams.",
       "empty": "Team profiles are on the way. Take a look at our work in the meantime."
-    },
-    "partners": {
-      "label": "Partners",
-      "headline": "Have the idea but no team to build it?",
-      "sub": "We join people who know their industry as a technical partner, and build the business together.",
-      "items": {
-        "cofound": {
-          "title": "Co-founding",
-          "desc": "We add design, development, and marketing to your idea and industry experience, and start it together."
-        },
-        "revshare": {
-          "title": "Revenue sharing",
-          "desc": "We keep the upfront cost low and share in the results instead."
-        },
-        "operate": {
-          "title": "Long-term operation",
-          "desc": "After launch we keep running, improving, and marketing it with you."
-        }
-      }
     },
     "contact": {
       "label": "Contact",

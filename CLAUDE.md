@@ -9,7 +9,6 @@
 | 구분 | 내용 |
 |---|---|
 | 메인 목표 | 클라이언트 문의 (국내 소상공인 + 해외 클라이언트) |
-| 보조 목표 | 기술 파트너 제안 |
 | 주요 유입 | LinkedIn, Upwork |
 | 언어 | 한국어 / 영어 동등 지원 (next-intl, `/ko` `/en`) |
 
@@ -29,7 +28,6 @@
 | `/work/[slug]` | 작업 상세 (문제 → 설계 → 개발 → 결과) |
 | `/services` | 서비스 소개 |
 | `/team` | 팀 소개 |
-| `/partners` | 기술 파트너 제안 |
 | `/contact` | 문의 |
 
 - 노션 템플릿 판매(`/templates`)는 이번 범위에서 **제외**
@@ -41,12 +39,12 @@
 
 | # | 섹션 | 구성 |
 |---|---|---|
-| 1 | 상단 메뉴 | 알약(pill) 모양 바. Work / Services / Team / Partners / KO·EN / Contact 버튼 |
+| 1 | 상단 메뉴 | 알약(pill) 모양 바. Work / Services / Team / KO·EN / Contact 버튼 |
 | 2 | 히어로 벤토 | 위: 회색 카드 3개(Design · Development · Marketing — 선 오브제 + 알약 태그 + ↗) / 아래: 검정 큰 카드(히어로 문구 + 선 큐브) + 작은 회색 카드(126 / 100%) |
 | 3 | (01) Selected work | 큰 카드 1 + 작은 카드 3 벤토. 좌우 높이를 딱 맞춤 |
 | 4 | (02) Process | Consult · Plan · Design · Build · Grow 카드 5개. **너비 동일, ↗ 없음** |
 | 5 | (03) Team | 팀원 카드 4개. 데이터 없으면 섹션 숨김 |
-| 6 | 문의 카드 | 검정 큰 카드. `Start a project` / `Partnership` 버튼 |
+| 6 | 문의 카드 | 검정 큰 카드. `Start a project` / `서비스 보기` 버튼 |
 | 7 | 푸터 | Email · KakaoTalk · LinkedIn · GitHub |
 
 히어로 문구

@@ -20,8 +20,8 @@ export function Contact() {
           <Link href={`/${locale}/contact`} className={styles.primary}>
             {t("startProject")}
           </Link>
-          <Link href={`/${locale}/partners`} className={styles.secondary}>
-            {t("partnership")}
+          <Link href={`/${locale}/services`} className={styles.secondary}>
+            {t("viewServices")}
           </Link>
         </div>
       </div>
