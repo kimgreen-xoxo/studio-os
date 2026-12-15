@@ -306,14 +306,35 @@ export const work: Work[] = [
     featured: false,
     title: { ko: "AI 마케팅 에이전트", en: "AI marketing agent" },
     industry: { ko: "마케팅", en: "Marketing" },
-    summary: TODO,
-    period: TODO,
+    summary: {
+      ko: "경쟁몰과 SNS를 매주 조사해 리서치 보고서를 쓰고, 콘텐츠 소재 기획부터 제작 · 업로드까지 이어지는 마케팅 대행용 AI 에이전트",
+      en: "An AI agent for marketing retainers: it researches competing stores and social media every week, writes a research report, and carries content from idea to production and upload.",
+    },
+    period: { ko: "2026.11 – 운영 중", en: "2026.11 – Ongoing" },
     services: ["development", "marketing"],
-    tags: [],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
+    tags: [
+      { ko: "Claude Code", en: "Claude Code" },
+      { ko: "Notion", en: "Notion" },
+      { ko: "네이버 API", en: "Naver API" },
+      { ko: "Instagram API", en: "Instagram API" },
+      { ko: "Windows 작업 스케줄러", en: "Windows Task Scheduler" },
+    ],
+    problem: {
+      ko: "클라이언트 마케팅을 대행하면서 경쟁몰 · 트렌드 조사와 주간 콘텐츠 기획, 제작, 업로드를 매주 손으로 반복해야 했습니다. 조사 결과도 정리된 형식이 없어 팀원과 공유하기 어려웠습니다.",
+      en: "Running marketing on a client's behalf meant repeating the same work by hand every week: researching competing stores and trends, planning the week's content, producing it, and uploading it. The research had no set format either, which made it hard to share with the rest of the team.",
+    },
+    plan: {
+      ko: "리서처 → 기획자 → 콘텐츠 제작으로 역할을 나눈 에이전트 흐름으로 설계했습니다. 매주 월요일에 조사와 일주일치 소재 기획이 자동으로 실행되고, 결과는 노션 리서치 보고서 데이터베이스에 쌓이게 했습니다. 카드뉴스는 자동 제작 후 검토하고, 릴스는 소재를 먼저 확정한 뒤 제작하는 식으로 검토 단계를 나눴습니다. 보고서는 초보자도 읽기 쉽게 풀어 쓰고, 단정하는 말투 대신 제안하는 말투로 형식을 정했습니다.",
+      en: "The agents are split by role: researcher, then planner, then content production. Every Monday the research and a week of content ideas run automatically, and the output accumulates in a Notion research-report database. Review happens at different points per format — card news is produced automatically and reviewed afterwards, while Reels have their idea approved before production. Reports are written in plain language for non-specialists, and the house style suggests rather than asserts.",
+    },
+    build: {
+      ko: "경쟁몰을 스스로 찾아 조사하는 리서치 에이전트와 주간 소재를 뽑는 기획 에이전트를 구현했습니다. 네이버 · 인스타그램 공식 API를 연결해 조사 범위를 넓히고, 카드뉴스 자동 제작과 다시 만들기 흐름을 매일 자동 실행으로 연결했습니다.",
+      en: "We built a research agent that finds and studies competing stores on its own, and a planning agent that draws out the week's content ideas. The official Naver and Instagram APIs are connected to widen what can be researched, and automatic card-news production along with the regenerate flow runs on a daily schedule.",
+    },
+    result: {
+      ko: "주간 리서치 보고서를 매주 발행해 클라이언트 팀원들과 공유하고 있습니다. 주간 콘텐츠 소재 기획과 카드뉴스 제작도 자동으로 돌아가고 있습니다.",
+      en: "A weekly research report is published every week and shared with the client's team. Weekly content planning and card-news production are running automatically alongside it.",
+    },
   },
   {
     slug: "consulting-site",
