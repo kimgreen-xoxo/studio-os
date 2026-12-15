@@ -9,6 +9,7 @@
     "cards": {
       "design": {
         "title": "Design",
+        "desc": "Interfaces that are easy to use and pages that sell",
         "tags": [
           "UI/UX",
           "Branding",
@@ -17,6 +18,7 @@
       },
       "development": {
         "title": "Development",
+        "desc": "Web apps, business systems, and automation",
         "tags": [
           "Web app",
           "Notion",
@@ -25,6 +27,7 @@
       },
       "marketing": {
         "title": "Marketing",
+        "desc": "Content and short-form video that get your product seen",
         "tags": [
           "Content",
           "Ads",
@@ -34,7 +37,8 @@
     },
     "headline": "Your idea\ndeserves a team.",
     "sub": "Design, development, and marketing as **one team.**",
-    "stat": "**126** automation projects delivered · **100%** satisfaction"
+    "stat": "**126** automation projects delivered · **100%** satisfaction",
+    "count": "{padded} works"
   },
   "work": {
     "label": "(01) Selected work",
@@ -96,6 +100,7 @@
       "label": "Work",
       "headline": "What we have built",
       "sub": "The industry and the problem change; the process does not. Problem → Plan → Build → Result.",
+      "all": "All",
       "featuredLabel": "Selected work",
       "otherLabel": "More work",
       "period": "Period",

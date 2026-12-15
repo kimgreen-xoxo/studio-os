@@ -97,16 +97,24 @@ export function BlocksObject({ className }: ObjectProps) {
 }
 
 /**
- * Marketing — 중심이 같고 점점 커지는 원 4개.
- * 기획서 지침대로 위아래로 겹친 타원(스프링 모양)이 아니라 동심원으로 그림.
+ * Marketing — 비스듬히 누운 타원이 위아래로 간격을 두고 쌓인 모양.
+ * 다른 오브제와 같은 아이소메트릭 각도로 보이도록 세로를 납작하게 눌렀고,
+ * 아래로 갈수록 커져 "점점 퍼져 나가는" 느낌을 줌(나선/스프링으로 보이지 않게 간격을 고르게 둠).
  */
 export function CirclesObject({ className }: ObjectProps) {
-  const radii = [22, 42, 62, 82];
+  // [중심 y, 가로 반지름] — 세로 반지름은 가로의 절반(블록 오브제와 같은 아이소메트릭 비율).
+  // 아래로 갈수록 타원이 커지므로, 서로 닿지 않도록 간격도 함께 넓혔음
+  const rings: [number, number][] = [
+    [18, 24],
+    [52, 40],
+    [102, 56],
+    [168, 72],
+  ];
 
   return (
-    <svg viewBox="0 0 190 190" className={className} {...svgProps}>
-      {radii.map((r) => (
-        <circle key={r} cx={95} cy={95} r={r} />
+    <svg viewBox="0 0 220 210" className={className} {...svgProps}>
+      {rings.map(([cy, rx]) => (
+        <ellipse key={cy} cx={110} cy={cy} rx={rx} ry={rx / 2} />
       ))}
     </svg>
   );
