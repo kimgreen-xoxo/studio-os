@@ -271,15 +271,35 @@ export const work: Work[] = [
       ko: "쇼핑몰 상세페이지 자동화",
       en: "Product detail page automation",
     },
-    industry: { ko: "쇼핑몰", en: "Online store" },
-    summary: TODO,
-    period: TODO,
+    industry: { ko: "액세서리 부자재 쇼핑몰", en: "Jewelry supplies store" },
+    summary: {
+      ko: "액세서리 부자재 쇼핑몰의 상품 정보를 노션에 모으고, 상세페이지 생성부터 자사몰 · 네이버 · 쿠팡 등록까지 이어지게 만든 자동화 시스템",
+      en: "An automation system that gathers a jewelry-supplies store's product data in Notion and carries it from detail-page generation through to listing on the brand's own store, Naver, and Coupang.",
+    },
+    period: { ko: "2026.11 – 운영 중", en: "2026.11 – Ongoing" },
     services: ["development", "marketing"],
-    tags: [],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
+    tags: [
+      { ko: "Notion", en: "Notion" },
+      { ko: "HTML 템플릿", en: "HTML templates" },
+      { ko: "자동화 스크립트", en: "Automation scripts" },
+      { ko: "쇼핑몰 FTP", en: "Store FTP" },
+    ],
+    problem: {
+      ko: "자사몰 · 네이버 · 쿠팡 세 채널에 상품을 따로 등록해야 했습니다. 기존 상세 이미지는 글자가 이미지 안에 박혀 있고 비율도 늘어나 있어 수정과 재사용이 어려웠고, 상품 수가 많아 하나씩 새로 만들기에는 시간이 너무 많이 들었습니다.",
+      en: "Products had to be listed separately on three channels — the brand's own store, Naver, and Coupang. The existing detail images had text baked into the image and stretched proportions, so they were hard to edit or reuse, and with this many products, remaking them one at a time would have taken far too long.",
+    },
+    plan: {
+      ko: "상품 정보를 노션 상품 데이터베이스 한 곳에 모으고, 채널별 등록 결과도 같은 곳에서 확인하도록 설계했습니다. 상세페이지는 상품 유형별(일반 부자재 · 시즌 상품 · 세트 상품) HTML 템플릿으로 만들어 내용만 바꿔 끼우게 했습니다. 상품명이 없는 상품이 들어올 때를 대비해 이름을 채우는 순서 규칙을 정했습니다. 쇼핑몰 관리자 화면을 자동으로 조작하는 방식이 막히는 것을 확인하고, 파일 업로드와 등록 스크립트로 나눠 더 안정적인 방식을 택했습니다.",
+      en: "All product data is gathered in one Notion products database, and the listing status for each channel is checked in the same place. Detail pages are built from HTML templates per product type — standard supplies, seasonal items, and sets — so only the content is swapped in. We set a fallback naming order for products that arrive without a name. After confirming that driving the store's admin screens automatically was blocked, we split the work into file upload and listing scripts, which proved more reliable.",
+    },
+    build: {
+      ko: "노션 상품 데이터를 읽어 상세페이지 이미지를 만드는 템플릿과 생성 스크립트를 구현했습니다. 자사몰에는 상세 이미지와 함께 대표 사진 · 검색 설정 · 추가 이미지까지 올리고, 네이버 · 쿠팡 등록 스크립트를 따로 만들어 채널별로 등록했습니다.",
+      en: "We built the templates and a generation script that read the Notion product data and produce detail-page images. For the brand's own store, the detail image is uploaded together with the main photo, search settings, and additional images; separate scripts handle listing on Naver and Coupang.",
+    },
+    result: {
+      ko: "시즌 상품과 신상품 세트를 포함한 여러 상품의 상세페이지를 새 형식으로 교체해 운영 중입니다. 새 상품이 들어오면 템플릿 규칙대로 바로 만들 수 있는 구조가 됐습니다.",
+      en: "Detail pages for a range of products, including seasonal items and new product sets, have been replaced with the new format and are live. When a new product arrives, its page can now be produced immediately by following the template rules.",
+    },
   },
   {
     slug: "ai-marketing-agent",
