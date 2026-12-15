@@ -204,14 +204,32 @@ export const work: Work[] = [
     featured: false,
     title: { ko: "학원 수업관리", en: "Academy class management" },
     industry: { ko: "학원", en: "Private academy" },
-    summary: TODO,
-    period: TODO,
+    summary: {
+      ko: "학원의 수업 일정 · 학생 관리와 학부모 알림톡 발송을 하나로 묶은 노션 시스템",
+      en: "A Notion system that ties class scheduling, student records, and parent notifications together for a private academy.",
+    },
+    period: { ko: "2026.10 – 2026.11", en: "2026.10 – 2026.11" },
     services: ["development"],
-    tags: [],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
+    tags: [
+      { ko: "Notion", en: "Notion" },
+      { ko: "카카오 알림톡 (Solapi)", en: "KakaoTalk Alimtalk (Solapi)" },
+    ],
+    problem: {
+      ko: "학부모 안내를 하나씩 직접 보내야 했고, 수업 · 학생 정보와 안내 기록이 따로 관리되고 있었습니다.",
+      en: "Messages to parents had to be sent one by one by hand, and class and student records were kept separately from the record of what had been sent.",
+    },
+    plan: {
+      ko: "수업일정 · 학생관리 · 수업등록 · 알림톡 템플릿 · 발송 리스트로 나누고, 학생 정보에서 바로 안내를 보낼 수 있도록 연결했습니다.",
+      en: "We split the system into class schedule, student records, class enrollment, message templates, and a send list, and connected them so a message can be sent straight from a student's record.",
+    },
+    build: {
+      ko: "Solapi로 카카오 알림톡을 연동해, 상담 예약 일정 안내와 리포트 카드가 학부모에게 자동으로 발송되도록 구현했습니다.",
+      en: "We integrated KakaoTalk Alimtalk through Solapi so that consultation booking reminders and report cards are sent to parents automatically.",
+    },
+    result: {
+      ko: "현재 학원에서 실제 운영 중입니다.",
+      en: "The system is in daily use at the academy today.",
+    },
   },
   {
     slug: "solo-center-crm",
