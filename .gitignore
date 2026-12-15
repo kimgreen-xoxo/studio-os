@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 캡처 도구
+# 로그인 정보가 담긴 브라우저 프로필 (기본 위치는 홈 폴더라 저장소 밖이지만 혹시 몰라 함께 제외)
+.studio-os-capture-profile/
+# 프레임 입히기 전 원본 캡처
+/scripts/.capture-tmp/
