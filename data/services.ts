@@ -319,40 +319,164 @@ export const services: ServiceDetail[] = [
   },
 
   // ───────────────────────── Marketing ─────────────────────────
-  // 설명 · 사례 · 도구 · 이런 분께 맞아요 · 자주 묻는 질문은 내용을 받는 대로 채움
   {
     slug: "marketing",
     does: [
       {
-        title: {
-          ko: "카드뉴스 · 릴스 · 쇼츠 정기 운영",
-          en: "Card news, Reels, and Shorts on a regular schedule",
+        title: { ko: "SNS 콘텐츠 정기 운영", en: "Running social content on a schedule" },
+        desc: {
+          ko: "카드뉴스 · 릴스 · 쇼츠를 정해진 리듬으로 만들어 올립니다. 평소 콘텐츠와 시즌 콘텐츠를 나눠 계획하고, 예약 발행으로 빠짐없이 운영합니다.",
+          en: "Card news, Reels, and Shorts are produced and posted to a set rhythm. Everyday content and seasonal content are planned separately, and scheduled publishing keeps the calendar from going quiet.",
         },
+        example: {
+          ko: "액세서리 쇼핑몰 인스타그램 · 유튜브 쇼츠 주 3회 릴스 운영",
+          en: "Three Reels a week on Instagram and YouTube Shorts for a jewelry supplies store",
+        },
+        tools: [
+          { ko: "Instagram", en: "Instagram" },
+          { ko: "YouTube", en: "YouTube" },
+          { ko: "Meta Business Suite", en: "Meta Business Suite" },
+        ],
       },
       {
         title: { ko: "숏폼 홍보영상 제작", en: "Short-form promo video production" },
+        desc: {
+          ko: "업종 키워드에 맞춰 30초 홍보영상을 같은 품질로 계속 만들 수 있는 포맷을 잡고 제작합니다. 자막과 나레이션, 마지막 업체 안내까지 완성본으로 드립니다.",
+          en: "We set a format that turns an industry keyword into a 30-second promo video at consistent quality, and produce from it. You receive the finished cut — captions, narration, and the closing company details included.",
+        },
+        example: {
+          ko: "부동산 청약 상담 · 법률 상담 업종 쇼츠",
+          en: "Shorts for property subscription consulting and legal consulting",
+        },
+        tools: [
+          { ko: "AI 영상 생성", en: "AI video generation" },
+          { ko: "한국어 나레이션", en: "Korean narration" },
+          { ko: "Vrew", en: "Vrew" },
+        ],
       },
       {
-        title: {
-          ko: "쇼핑몰 상품 등록 · 상세페이지 관리",
-          en: "Product listing and detail page upkeep for online stores",
+        title: { ko: "쇼핑몰 운영", en: "Online store operations" },
+        desc: {
+          ko: "자사몰 · 네이버 · 쿠팡에 상품을 등록하고 상세페이지를 새 형식으로 바꿉니다. 진열 순서와 검색 설정까지 함께 정리합니다.",
+          en: "We list products on your own store, Naver, and Coupang, and move the detail pages to the new format. Display order and search settings are sorted out along with them.",
         },
+        example: {
+          ko: "액세서리 쇼핑몰 3채널 상품 등록 · 상세페이지 교체",
+          en: "Listing across three channels and replacing detail pages for a jewelry supplies store",
+        },
+        tools: [
+          { ko: "자사몰", en: "Own store" },
+          { ko: "네이버 스마트스토어", en: "Naver Smart Store" },
+          { ko: "쿠팡", en: "Coupang" },
+        ],
       },
       {
         title: { ko: "경쟁사 · 트렌드 리서치", en: "Competitor and trend research" },
+        desc: {
+          ko: "경쟁몰과 SNS를 매주 조사해 다음 콘텐츠와 상품 기획에 쓸 수 있는 보고서로 정리합니다. 읽기 쉽게 풀어 써서 팀 전체가 바로 볼 수 있습니다.",
+          en: "Competing stores and social media are reviewed every week and written up as a report you can plan the next content and products from. It is written in plain language, so the whole team can read it as is.",
+        },
+        example: {
+          ko: "주간 리서치 보고서 정기 발행",
+          en: "A weekly research report published on a regular schedule",
+        },
+        tools: [
+          { ko: "AI 리서치 에이전트", en: "AI research agent" },
+          { ko: "Notion", en: "Notion" },
+        ],
+      },
+    ],
+    fits: [
+      {
+        ko: "SNS를 해야 하는데 꾸준히 올릴 사람이 없는 분",
+        en: "You know you need to post, but there is no one to keep it going.",
+      },
+      {
+        ko: "촬영할 시간이나 자료가 부족한 분",
+        en: "You do not have the time or the material for a photo shoot.",
+      },
+      {
+        ko: "여러 판매 채널을 따로 관리하느라 바쁜 분",
+        en: "Managing several sales channels separately is eating your week.",
       },
     ],
     steps: [
-      { title: { ko: "리서치", en: "Research" } },
-      { title: { ko: "콘텐츠 계획", en: "Content plan" } },
-      { title: { ko: "제작", en: "Production" } },
-      { title: { ko: "예약 발행", en: "Scheduled publishing" } },
-      { title: { ko: "성과 보고", en: "Performance report" } },
+      {
+        title: { ko: "리서치", en: "Research" },
+        desc: {
+          ko: "경쟁사와 고객 반응을 조사해 지금 필요한 것을 찾습니다",
+          en: "We look at competitors and customer response to find what is needed now",
+        },
+      },
+      {
+        title: { ko: "콘텐츠 계획", en: "Content plan" },
+        desc: {
+          ko: "평소 · 시즌 일정에 맞춰 주간 · 월간 계획을 세웁니다",
+          en: "We build a weekly and monthly plan around your everyday and seasonal calendar",
+        },
+      },
+      {
+        title: { ko: "제작", en: "Production" },
+        desc: {
+          ko: "상품 사진을 상세페이지 · 카드뉴스 · 릴스에 나눠 쓰며 효율적으로 만듭니다",
+          en: "The same product photography is split across detail pages, card news, and Reels",
+        },
+      },
+      {
+        title: { ko: "예약 발행", en: "Scheduled publishing" },
+        desc: {
+          ko: "정해진 시간에 자동 · 예약으로 올려 빈 날이 없게 합니다",
+          en: "Posts go out automatically at set times, so no day is left empty",
+        },
+      },
+      {
+        title: { ko: "성과 보고", en: "Performance report" },
+        desc: {
+          ko: "시즌 중간과 마지막에 결과를 정리해 다음 계획에 반영합니다",
+          en: "We report results mid-season and at the end, and fold them into the next plan",
+        },
+      },
     ],
     deliverables: [
       { ko: "정기 발행 콘텐츠", en: "Content published on a schedule" },
       { ko: "주간 리서치 보고서", en: "A weekly research report" },
       { ko: "시즌 성과 보고", en: "A seasonal performance report" },
+    ],
+    faq: [
+      {
+        q: {
+          ko: "촬영 없이도 콘텐츠를 만들 수 있나요?",
+          en: "Can you make content without a photo shoot?",
+        },
+        a: {
+          ko: "네. 기존 상품 사진이나 AI 연출 사진으로 만들 수 있고, 상품 모양과 색은 실물과 같게 맞춥니다.",
+          en: "Yes. We can work from your existing product photos or generate styled shots with AI, keeping each product's shape and color true to the real item.",
+        },
+      },
+      {
+        q: {
+          ko: "올리기 전에 매번 확인해야 하나요?",
+          en: "Do we have to approve every post before it goes out?",
+        },
+        a: {
+          ko: "원하시는 방식으로 정합니다. 먼저 올리고 의견을 다음 콘텐츠에 반영하는 방식도, 확인 후 올리는 방식도 가능합니다.",
+          en: "It is your call. We can publish first and fold your feedback into the next piece, or wait for your approval before each post.",
+        },
+      },
+      {
+        q: { ko: "성과는 어떻게 알 수 있나요?", en: "How do we see the results?" },
+        a: {
+          ko: "시즌마다 중간과 마지막에 결과를 정리해 보고드립니다.",
+          en: "We report the results mid-season and again at the end of each season.",
+        },
+      },
+      {
+        q: { ko: "영상 한 편만 맡길 수도 있나요?", en: "Can we commission just one video?" },
+        a: {
+          ko: "네. 정기 운영 없이 홍보영상만 따로 맡기셔도 됩니다.",
+          en: "Yes. A promo video on its own is fine — an ongoing retainer is not required.",
+        },
+      },
     ],
   },
 ];
