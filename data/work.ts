@@ -198,7 +198,7 @@ export const work: Work[] = [
     },
   },
 
-  // ───────────────────────── 기타 8건 ─────────────────────────
+  // ───────────────────────── 기타 7건 ─────────────────────────
   {
     slug: "academy-class",
     featured: false,
@@ -443,27 +443,6 @@ export const work: Work[] = [
       ko: "화장품, 부동산 청약 상담, 법률 상담 업종의 홍보 영상을 같은 포맷으로 제작했습니다.",
       en: "Promo videos for cosmetics, property subscription consulting, and legal consulting have all been produced from the same format.",
     },
-  },
-  {
-    slug: "realtime-whiteboard",
-    featured: false,
-    title: { ko: "실시간 협업 화이트보드", en: "Realtime collaborative whiteboard" },
-    industry: { ko: "협업 도구", en: "Collaboration tool" },
-    summary: {
-      ko: "여러 사람이 동시에 그리는 화이트보드의 화면을 개선하고, 브라우저 음성 통화 기능을 추가함. Express, React, Socket.io, WebRTC 사용.",
-      en: "Reworked the interface of a whiteboard that several people draw on at once, and added in-browser voice calls. Built with Express, React, Socket.io, and WebRTC.",
-    },
-    period: TODO,
-    services: ["development"],
-    tags: [
-      { ko: "Web app", en: "Web app" },
-      { ko: "Realtime", en: "Realtime" },
-      { ko: "WebRTC", en: "WebRTC" },
-    ],
-    problem: TODO,
-    plan: TODO,
-    build: TODO,
-    result: TODO,
   },
 ];
 
