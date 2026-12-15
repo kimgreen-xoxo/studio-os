@@ -124,8 +124,11 @@
     },
     "serviceDetail": {
       "does": "이런 일을 합니다",
+      "example": "사례",
+      "fits": "이런 분께 맞아요",
       "steps": "이렇게 진행합니다",
       "deliverables": "받으시는 것",
+      "faq": "자주 묻는 질문",
       "related": "관련 작업",
       "back": "서비스 전체 보기"
     },

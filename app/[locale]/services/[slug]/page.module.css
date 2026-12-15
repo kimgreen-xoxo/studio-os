@@ -76,11 +76,71 @@
 }
 
 .doesItem {
-  padding: 22px 4px;
-  font-size: clamp(18px, 2.2vw, 24px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  padding: 26px 4px 28px;
   border-bottom: 1px solid var(--line);
+}
+
+.doesTitle {
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.doesDesc {
+  margin-top: 10px;
+  max-width: 820px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+/* 사례 한 줄 — 앞에 고정폭 라벨을 붙임 */
+.example {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.exampleLabel {
+  display: inline-block;
+  margin-right: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+
+/* 이런 분께 맞아요 — 회색 카드 3개 */
+.fitsList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 26px;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 /* 이렇게 진행합니다 — 5단계 카드 (Process와 같은 너비 규칙) */
@@ -115,6 +175,12 @@
   letter-spacing: -0.02em;
 }
 
+.stepDesc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
 /* 받으시는 것 — 알약 카드 3개 */
 .deliverables {
   display: grid;
@@ -141,6 +207,79 @@
   gap: 16px;
 }
 
+/* 자주 묻는 질문 — details/summary로 펼침 */
+.faqList {
+  border-top: 1px solid var(--line);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--line);
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  /* 브라우저 기본 삼각형 표시를 없애고 직접 그린 + 기호를 씀 */
+  list-style: none;
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+.faqQuestion:hover {
+  opacity: 0.6;
+}
+
+/* + 기호: 가로선과 세로선 두 개를 겹쳐 그림 */
+.faqMark {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.faqMark::before,
+.faqMark::after {
+  content: "";
+  position: absolute;
+  background: var(--text);
+}
+
+.faqMark::before {
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 1.5px;
+}
+
+.faqMark::after {
+  top: 0;
+  left: 6px;
+  width: 1.5px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+
+/* 열린 상태에서는 세로선을 눕혀 - 모양으로 바꿈 */
+.faqItem[open] .faqMark::after {
+  transform: scaleY(0);
+}
+
+.faqAnswer {
+  max-width: 820px;
+  padding: 0 4px 24px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-sub);
+}
+
 @media (max-width: 1100px) {
   .stepGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -162,7 +301,8 @@
     align-self: center;
   }
 
-  .deliverables {
+  .deliverables,
+  .fitsList {
     grid-template-columns: 1fr;
   }
 }

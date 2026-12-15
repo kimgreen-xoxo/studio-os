@@ -124,8 +124,11 @@
     },
     "serviceDetail": {
       "does": "What we do",
+      "example": "Example",
+      "fits": "A good fit if",
       "steps": "How it goes",
       "deliverables": "What you get",
+      "faq": "Frequently asked",
       "related": "Related work",
       "back": "All services"
     },

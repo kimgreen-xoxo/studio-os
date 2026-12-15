@@ -51,6 +51,10 @@ export default async function ServiceDetail({
   // 이 분야가 들어간 작업만 추려서 아래에 카드로 보여줌
   const related = work.filter((item) => item.services.includes(service.slug));
 
+  // 아직 내용을 안 채운 섹션은 아예 그리지 않음
+  const fits = service.fits ?? [];
+  const faq = service.faq ?? [];
+
   return (
     <Page>
       <header className={styles.intro}>
@@ -78,23 +82,61 @@ export default async function ServiceDetail({
         <h2 className={styles.sectionLabel}>{t("does")}</h2>
         <ul className={styles.doesList}>
           {service.does.map((item) => (
-            <li key={item.en} className={styles.doesItem}>
-              {item[lang]}
+            <li key={item.title.en} className={styles.doesItem}>
+              <h3 className={styles.doesTitle}>{item.title[lang]}</h3>
+
+              {/* 설명 · 사례 · 도구는 채워진 것만 보여줌 */}
+              {item.desc ? (
+                <p className={styles.doesDesc}>{item.desc[lang]}</p>
+              ) : null}
+
+              {item.example ? (
+                <p className={styles.example}>
+                  <span className={styles.exampleLabel}>{t("example")}</span>
+                  {item.example[lang]}
+                </p>
+              ) : null}
+
+              {item.tools && item.tools.length > 0 ? (
+                <ul className={styles.tools}>
+                  {item.tools.map((tool) => (
+                    <li key={tool.en} className={styles.tool}>
+                      {tool[lang]}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </li>
           ))}
         </ul>
       </section>
 
+      {fits.length > 0 ? (
+        <section>
+          <h2 className={styles.sectionLabel}>{t("fits")}</h2>
+          <ul className={styles.fitsList}>
+            {fits.map((item) => (
+              <li key={item.en} className={styles.fit}>
+                {item[lang]}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section>
         <h2 className={styles.sectionLabel}>{t("steps")}</h2>
         <ol className={styles.stepGrid}>
           {service.steps.map((step, index) => (
-            <li key={step.en} className={styles.step}>
+            <li key={step.title.en} className={styles.step}>
               {/* 01, 02 … 두 자리로 맞춘 고정폭 숫자 */}
               <span className={styles.stepNo}>
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className={styles.stepTitle}>{step[lang]}</span>
+              <span className={styles.stepTitle}>{step.title[lang]}</span>
+              {step.desc ? (
+                <span className={styles.stepDesc}>{step.desc[lang]}</span>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -110,6 +152,25 @@ export default async function ServiceDetail({
           ))}
         </ul>
       </section>
+
+      {faq.length > 0 ? (
+        <section>
+          <h2 className={styles.sectionLabel}>{t("faq")}</h2>
+          <div className={styles.faqList}>
+            {faq.map((item) => (
+              /* details/summary = 브라우저가 기본으로 제공하는 펼침 기능.
+                 따로 자바스크립트를 쓰지 않아도 질문을 누르면 답이 열림 */
+              <details key={item.q.en} className={styles.faqItem}>
+                <summary className={styles.faqQuestion}>
+                  {item.q[lang]}
+                  <span className={styles.faqMark} aria-hidden="true" />
+                </summary>
+                <p className={styles.faqAnswer}>{item.a[lang]}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section>
