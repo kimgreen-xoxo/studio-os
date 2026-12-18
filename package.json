@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "capture": "node scripts/capture.mjs",
+    "capture:chrome": "node scripts/open-chrome.mjs",
+    "frame": "node scripts/frame.mjs",
     "lint": "eslint"
   },
   "dependencies": {
