@@ -73,3 +73,32 @@
     min-height: 300px;
   }
 }
+
+/* ───────── 대표 이미지 ───────── */
+
+/*
+ * 평소에는 흑백(grayscale), 카드에 마우스를 올리면 컬러로 바뀜.
+ * filter = 이미지에 입히는 효과. grayscale(1)이 완전 흑백, 0이 원래 색.
+ * transition = 그 변화가 뚝 끊기지 않고 0.4초에 걸쳐 서서히 일어나게 함.
+ */
+.thumb {
+  width: 100%;
+  height: auto;
+  /* 프레임 배경색이 카드와 같아서(#EDEDED) 잘리지 않게 전체를 보여줌 */
+  object-fit: contain;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  filter: grayscale(1);
+  transition: filter 0.4s ease;
+}
+
+.card:hover .thumb {
+  filter: grayscale(0);
+}
+
+/* 마우스가 없는 기기(휴대폰·태블릿)는 올릴 수가 없으니 처음부터 컬러로 보여줌 */
+@media (hover: none) {
+  .thumb {
+    filter: grayscale(0);
+  }
+}

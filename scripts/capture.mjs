@@ -134,9 +134,31 @@ async function main() {
           continue;
         }
 
-        // 노션 사이드바 닫기 (Ctrl + \)
-        await page.keyboard.press("Control+\\");
+        // 노션 사이드바 숨기기.
+        // 단축키(Ctrl+\)는 창이 뒤에 있으면 안 먹을 때가 있어서, 화면에서 아예 안 보이게 CSS로 가림.
+        // 사이드바에는 다른 고객사 페이지 이름이 들어 있어 포트폴리오에 나가면 안 됨
+        await page.addStyleTag({
+          content:
+            ".notion-sidebar-container, .notion-sidebar { display: none !important; }",
+        });
         await page.waitForTimeout(800);
+
+        // 노션이 클래스 이름을 바꾸면 위 CSS가 조용히 안 먹을 수 있음.
+        // 그대로 찍으면 다른 고객사 이름이 포트폴리오에 나가므로, 확인되면 아예 건너뜀
+        const sidebarVisible = await page.evaluate(() =>
+          [...document.querySelectorAll("[class*='sidebar']")].some((el) => {
+            const box = el.getBoundingClientRect();
+            return box.width > 100 && box.height > 300;
+          }),
+        );
+        if (sidebarVisible) {
+          console.log(
+            "  건너뜀: 노션 사이드바를 숨기지 못했습니다. (다른 고객사 이름이 찍힐 수 있어 중단)",
+          );
+          currentUrl = null;
+          skipped = true;
+          continue;
+        }
       }
 
       const moved = await scrollTo(page, item.scrollTo);

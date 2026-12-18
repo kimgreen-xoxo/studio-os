@@ -89,3 +89,30 @@
   line-height: 1.75;
   color: var(--text-sub);
 }
+
+/* ───────── 작업 화면 이미지 ───────── */
+
+.shots {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 카드와 같은 규칙: 평소 흑백, 마우스를 올리면 컬러 */
+.shot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  filter: grayscale(1);
+  transition: filter 0.4s ease;
+}
+
+.shot:hover {
+  filter: grayscale(0);
+}
+
+@media (hover: none) {
+  .shot {
+    filter: grayscale(0);
+  }
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Page } from "@/components/Page";
@@ -40,7 +41,10 @@ export default async function WorkDetail({
     { key: "result", body: item.result },
   ]
     .filter((section) => isFilled(section.body, lang))
-    .map((section) => ({ key: section.key, body: stripTodo(section.body[lang]) }));
+    .map((section) => ({
+      key: section.key,
+      body: stripTodo(section.body[lang]),
+    }));
 
   return (
     <Page>
@@ -80,6 +84,25 @@ export default async function WorkDetail({
           ) : null}
         </dl>
       </header>
+
+      {/* 작업 화면 이미지. 이미지가 없는 작업은 이 영역을 통째로 건너뜀 */}
+      {item.images?.length ? (
+        <div className={styles.shots}>
+          {item.images.map((src, index) => (
+            <Image
+              key={src}
+              src={src}
+              alt={`${item.title[lang]} ${index + 1}`}
+              width={1600}
+              height={1000}
+              className={styles.shot}
+              // 첫 장은 화면을 열자마자 보이는 자리라 먼저 받아오게 함
+              priority={index === 0}
+              sizes="(max-width: 1000px) 100vw, 1392px"
+            />
+          ))}
+        </div>
+      ) : null}
 
       <div className={styles.sections}>
         {sections.map((section, index) => (

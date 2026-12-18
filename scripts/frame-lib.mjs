@@ -19,7 +19,7 @@ export async function addFrame(framer, rawBuffer) {
   await page.setContent(`
     <html>
       <body style="margin:0;width:${OUTPUT.width}px;height:${OUTPUT.height}px;
-                   background:#EDEDED;display:flex;align-items:center;justify-content:center;">
+                   background:transparent;display:flex;align-items:center;justify-content:center;">
         <div style="width:1472px;height:872px;background:#fff;border-radius:16px;
                     overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.10);
                     display:flex;flex-direction:column;">
@@ -38,7 +38,7 @@ export async function addFrame(framer, rawBuffer) {
     </html>
   `);
 
-  const framed = await page.screenshot({ type: "png" });
+  const framed = await page.screenshot({ type: "png", omitBackground: true });
   await page.close();
   return framed;
 }

@@ -18,6 +18,13 @@ export type Work = {
   services: Service[]; // 들어간 모듈
   tags: L10n[]; // 알약 태그(사용 도구). 한글로만 부르는 도구가 있어 번역 쌍으로 둠
 
+  /**
+   * 작업 화면 이미지. public 폴더 기준 경로를 순서대로 적음.
+   * 맨 앞이 대표 이미지(목록 카드에 쓰임), 나머지는 상세 페이지에만 나옴.
+   * 칸이 없으면 이미지 영역 자체를 그리지 않음 → 아직 캡처가 없는 작업도 그대로 보임
+   */
+  images?: string[];
+
   // 케이스 본문 — 기획서가 정한 고정 4단 구조
   problem: L10n; // 문제
   plan: L10n; // 설계
@@ -46,6 +53,12 @@ export const work: Work[] = [
       { ko: "Notion", en: "Notion" },
       { ko: "Notion Workers", en: "Notion Workers" },
       { ko: "카카오 알림톡 (Solapi)", en: "KakaoTalk Alimtalk (Solapi)" },
+    ],
+    images: [
+      "/work/gym-pt/cover.png",
+      "/work/gym-pt/01.png",
+      "/work/gym-pt/02.png",
+      "/work/gym-pt/03.png",
     ],
     problem: {
       ko: "기존 CRM으로는 회원 관리만 되고, 트레이너별 매출과 OT→PT 전환율, 급여, KPI는 따로 계산해야 했습니다. 회원권 상품이 다양해 잔여 횟수와 만기 관리가 복잡했고, OT와 PT 일정이 흩어져 있어 트레이너 스케줄을 한눈에 보기 어려웠습니다.",
